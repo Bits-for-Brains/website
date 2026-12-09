@@ -2934,11 +2934,24 @@
     }
 
     .contact-form-card {
+      position: relative;
+      overflow: hidden;
       background-color: var(--bg-card);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-card);
       box-shadow: none;
       padding: 1.5rem 1.6rem 1.6rem;
+    }
+
+    .contact-form-card .contact-form {
+      transition: filter 0.32s ease, opacity 0.32s ease;
+    }
+
+    .contact-form-card.is-submitted .contact-form {
+      filter: blur(5px);
+      opacity: 0.42;
+      pointer-events: none;
+      user-select: none;
     }
 
     .contact-direct-links {
@@ -3298,35 +3311,36 @@
     }
 
     .contact-success-card {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
       display: none;
-      background-color: var(--bg-card);
-      border: 1px solid rgba(79, 138, 115, 0.38);
-      border-radius: var(--radius-btn);
-      padding: 1.5rem;
+      align-items: center;
+      justify-content: center;
+      padding: 1.75rem;
+      background-color: rgba(250, 249, 245, 0.52);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
     }
 
     .contact-success-card.is-visible {
-      display: block;
+      display: flex;
     }
 
-    .contact-success-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--forest);
-      background-color: var(--forest-tint);
-      padding: 0.25rem 0.6rem;
-      border-radius: var(--radius-sm);
-      margin-bottom: 0.85rem;
+    .contact-success-dialog {
+      width: 100%;
+      max-width: 340px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      box-shadow: 0 12px 32px rgba(26, 26, 24, 0.08);
+      padding: 1.55rem 1.6rem;
+      text-align: center;
     }
 
     .contact-success-title {
       font-family: var(--font-serif);
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 400;
       color: var(--ink-primary);
       margin-bottom: 0.45rem;
@@ -3334,15 +3348,9 @@
 
     .contact-success-copy {
       font-size: 0.88rem;
-      line-height: 1.62;
+      line-height: 1.6;
       color: var(--ink-muted);
-      margin-bottom: 1.15rem;
-    }
-
-    .contact-success-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
+      margin: 0;
     }
 
     /* Clean Print / Save PDF Styling */
@@ -4035,16 +4043,12 @@
               </button>
             </form>
 
-            <div id="contact-success-card" class="contact-success-card" role="status" aria-live="polite">
-              <span id="contact-success-badge" class="contact-success-badge">Verified &middot; Ready to Send</span>
-              <h3 id="contact-success-title" class="contact-success-title">Message prepared for info@bitsforbrains.org</h3>
-              <p id="contact-success-copy" class="contact-success-copy">
-                Your inquiry has been verified with Cloudflare and formatted for info@bitsforbrains.org.
-              </p>
-              <div class="contact-success-actions">
-                <a id="contact-mailto-link" href="mailto:info@bitsforbrains.org" class="contact-submit-btn" style="width:auto;padding:0.55rem 1rem;font-size:0.84rem;">Open in Email App</a>
-                <button id="contact-copy-msg-btn" type="button" class="btn-paper-outline">Copy Message</button>
-                <button id="contact-new-msg-btn" type="button" class="btn-paper-outline">Send Another</button>
+            <div id="contact-success-card" class="contact-success-card" role="dialog" aria-modal="false" aria-labelledby="contact-success-title" aria-live="polite">
+              <div class="contact-success-dialog">
+                <h3 id="contact-success-title" class="contact-success-title">Message submitted</h3>
+                <p id="contact-success-copy" class="contact-success-copy">
+                  Thank you &mdash; your message has been submitted to info@bitsforbrains.org.
+                </p>
               </div>
             </div>
           </div>
@@ -5642,6 +5646,7 @@
         CLOUDFLARE_TURNSTILE_SITE_KEY !== 'YOUR_CLOUDFLARE_TURNSTILE_SITE_KEY'
       );
 
+      const contactFormCard = document.querySelector('.contact-form-card');
       const contactForm = document.getElementById('contact-form');
       const contactFirstName = document.getElementById('contact-first-name');
       const contactLastName = document.getElementById('contact-last-name');
@@ -5848,7 +5853,16 @@
             if (contactMessage) contactMessage.focus();
             return;
           }
-          if (cfState !== 'verified' || !cfTokenInput || !cfTokenInput.value) {
+          const liveTurnstileToken = (
+            hasRealTurnstileKey &&
+            cfWidgetId !== null &&
+            typeof window.turnstile !== 'undefined' &&
+            typeof window.turnstile.getResponse === 'function'
+          )
+            ? (window.turnstile.getResponse(cfWidgetId) || (cfTokenInput ? cfTokenInput.value : ''))
+            : (cfTokenInput ? cfTokenInput.value : '');
+
+          if (!liveTurnstileToken || (!hasRealTurnstileKey && cfState !== 'verified')) {
             if (cfVerifyBox) cfVerifyBox.classList.add('is-error');
             showContactError('Please complete the Cloudflare verification check.');
             return;
@@ -5890,7 +5904,7 @@
                 fleet: fleet,
                 message: msg,
                 website: contactWebsite ? contactWebsite.value : '',
-                'cf-turnstile-response': cfTokenInput.value
+                'cf-turnstile-response': liveTurnstileToken
               })
             })
               .then(function (res) {
@@ -5900,19 +5914,19 @@
               })
               .then(function (result) {
                 if (result.ok) {
-                  if (contactSuccessBadge) contactSuccessBadge.textContent = 'Verified · Message Sent';
-                  if (contactSuccessTitle) contactSuccessTitle.textContent = 'Message delivered to ' + CONTACT_RECIPIENT;
+                  if (contactSuccessTitle) contactSuccessTitle.textContent = 'Message submitted';
                   if (contactSuccessCopy) {
-                    contactSuccessCopy.textContent = 'Thank you, ' + fn + '. Your inquiry has been verified and delivered to ' + CONTACT_RECIPIENT + (result.payload && result.payload.id ? (' (Ref: ' + result.payload.id + ').') : '.');
+                    contactSuccessCopy.textContent = 'Thank you — your message has been submitted to ' + CONTACT_RECIPIENT + '.';
                   }
-                  if (contactMailtoLink) contactMailtoLink.style.display = 'none';
-                  contactForm.style.display = 'none';
+                  if (contactFormCard) contactFormCard.classList.add('is-submitted');
                   if (contactSuccessCard) contactSuccessCard.classList.add('is-visible');
-                  showToast('Message delivered to ' + CONTACT_RECIPIENT + '.');
                 } else {
-                  const errMsg = (result.payload && result.payload.error) || 'Unable to send message right now. Please try again or email info@bitsforbrains.org directly.';
+                  const errCodes = result.payload && Array.isArray(result.payload.turnstile_errors) && result.payload.turnstile_errors.length
+                    ? (' [' + result.payload.turnstile_errors.join(', ') + ']')
+                    : '';
+                  const errMsg = ((result.payload && result.payload.error) || 'Unable to send message right now. Please try again or email info@bitsforbrains.org directly.') + errCodes;
                   showContactError(errMsg);
-                  if (result.status === 403 || (result.payload && result.payload.code === 'TURNSTILE_FAILED')) {
+                  if (result.status === 403 && result.payload && result.payload.code === 'TURNSTILE_FAILED') {
                     resetCfVerification();
                   }
                 }
@@ -5927,17 +5941,13 @@
             return;
           }
 
-          // Local preview fallback: dispatch via mailto
-          window.location.href = mailtoHref;
-          if (contactSuccessBadge) contactSuccessBadge.textContent = 'Verified · Ready to Send';
-          if (contactSuccessTitle) contactSuccessTitle.textContent = 'Message prepared for ' + CONTACT_RECIPIENT;
-          if (contactMailtoLink) contactMailtoLink.style.display = '';
+          // Local preview fallback: blur form and show minimal submitted dialog
+          if (contactSuccessTitle) contactSuccessTitle.textContent = 'Message submitted';
           if (contactSuccessCopy) {
-            contactSuccessCopy.textContent = 'Verified via Cloudflare and addressed to ' + CONTACT_RECIPIENT + ' from ' + fn + ' ' + ln + (org ? (' (' + org + ')') : '') + '.';
+            contactSuccessCopy.textContent = 'Thank you — your message has been submitted to ' + CONTACT_RECIPIENT + '.';
           }
-          contactForm.style.display = 'none';
+          if (contactFormCard) contactFormCard.classList.add('is-submitted');
           if (contactSuccessCard) contactSuccessCard.classList.add('is-visible');
-          showToast('Inquiry addressed to ' + CONTACT_RECIPIENT + '.');
         });
       }
 

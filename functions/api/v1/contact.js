@@ -68,15 +68,16 @@ function escapeHtml(str) {
 }
 
 async function verifyTurnstile(token, secret, ip) {
-  const formData = new URLSearchParams();
-  formData.set('secret', secret);
-  formData.set('response', token);
-  if (ip) formData.set('remoteip', ip);
+  const payload = {
+    secret: String(secret).trim(),
+    response: String(token).trim(),
+  };
+  if (ip) payload.remoteip = ip;
 
   const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: formData.toString(),
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
   });
   if (!res.ok) {
     return { success: false, 'error-codes': ['siteverify-http-' + res.status] };
@@ -145,7 +146,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   // Server-side Cloudflare Turnstile verification
-  const turnstileSecret = env && env.TURNSTILE_SECRET_KEY;
+  const turnstileSecret = cleanField(env && env.TURNSTILE_SECRET_KEY, 256);
   if (!turnstileSecret) {
     return jsonResponse(
       {
@@ -168,13 +169,21 @@ export async function onRequestPost({ request, env }) {
   const clientIp = request.headers.get('CF-Connecting-IP') || '';
   const verifyResult = await verifyTurnstile(turnstileToken, turnstileSecret, clientIp);
   if (!verifyResult || !verifyResult.success) {
+    const errorCodes = Array.isArray(verifyResult && verifyResult['error-codes'])
+      ? verifyResult['error-codes']
+      : [];
+    const isSecretError =
+      errorCodes.includes('invalid-input-secret') || errorCodes.includes('missing-input-secret');
     return jsonResponse(
       {
         ok: false,
-        code: 'TURNSTILE_FAILED',
-        error: 'Cloudflare verification failed or expired. Please verify again.',
+        code: isSecretError ? 'TURNSTILE_SECRET_INVALID' : 'TURNSTILE_FAILED',
+        turnstile_errors: errorCodes,
+        error: isSecretError
+          ? 'Server Turnstile secret key is invalid (check TURNSTILE_SECRET_KEY in Cloudflare Pages Secrets).'
+          : 'Cloudflare verification failed or expired. Please verify again.',
       },
-      403,
+      isSecretError ? 500 : 403,
       request
     );
   }
