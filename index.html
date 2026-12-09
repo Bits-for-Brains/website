@@ -51,7 +51,7 @@
     "founder": {
       "@type": "Person",
       "name": "Daniel Friedman",
-      "jobTitle": "Founder & Executive Director"
+      "jobTitle": "Founder & Lead Researcher"
     },
     "email": "info@bitsforbrains.org"
   }
@@ -3915,7 +3915,7 @@
               </div>
               <div>
                 <h4 class="profile-name">Daniel Friedman</h4>
-                <p class="profile-role">Founder &amp; Executive Director</p>
+                <p class="profile-role">Founder &amp; Lead Researcher</p>
               </div>
             </div>
 
@@ -5032,10 +5032,14 @@
       let currentFontSize = 18;
       let lastFocusedEl = null;
 
+      const modalTocSidebar = document.querySelector('.modal-toc-sidebar');
+
       function updateReadingProgress() {
         if (!modalBody || !progressBar) return;
         const maxScroll = modalBody.scrollHeight - modalBody.clientHeight;
-        const pct = maxScroll > 0 ? Math.min(100, Math.max(0, Math.round((modalBody.scrollTop / maxScroll) * 100))) : 100;
+        const pct = (modalBody.scrollTop <= 0 || maxScroll <= 0)
+          ? 0
+          : Math.min(100, Math.max(0, Math.round((modalBody.scrollTop / maxScroll) * 100)));
         progressBar.style.width = pct + '%';
         if (progressText) progressText.textContent = pct + '% read';
 
@@ -5049,6 +5053,25 @@
 
         document.querySelectorAll('.toc-btn').forEach(function (btn) {
           btn.classList.toggle('is-active', btn.getAttribute('data-target-sec') === currentSecId);
+        });
+      }
+
+      function resetPaperModalPosition() {
+        if (modalBody) {
+          modalBody.style.scrollBehavior = 'auto';
+          modalBody.scrollTop = 0;
+          if (typeof modalBody.scrollTo === 'function') {
+            modalBody.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+          }
+        }
+        if (modalTocSidebar) modalTocSidebar.scrollTop = 0;
+        if (modalTocMobile) modalTocMobile.scrollLeft = 0;
+        if (progressBar) progressBar.style.width = '0%';
+        if (progressText) progressText.textContent = '0% read';
+        const firstSec = modalContent ? modalContent.querySelector('section[data-sec-id]') : null;
+        const firstSecId = firstSec ? firstSec.getAttribute('data-sec-id') : null;
+        document.querySelectorAll('.toc-btn').forEach(function (btn) {
+          btn.classList.toggle('is-active', firstSecId ? btn.getAttribute('data-target-sec') === firstSecId : false);
         });
       }
 
@@ -5115,10 +5138,17 @@
           });
         });
 
-        modalBody.scrollTop = 0;
         modal.classList.add('is-open');
         document.body.style.overflow = 'hidden';
-        updateReadingProgress();
+        resetPaperModalPosition();
+
+        requestAnimationFrame(function () {
+          resetPaperModalPosition();
+          requestAnimationFrame(function () {
+            if (modalBody) modalBody.style.scrollBehavior = '';
+            updateReadingProgress();
+          });
+        });
 
         if (updateHash !== false) {
           const nextHash = '#paper/' + paperId;
@@ -5134,6 +5164,8 @@
 
       function closePaperModal(updateHash) {
         if (!modal || !modal.classList.contains('is-open')) return;
+        resetPaperModalPosition();
+        if (modalBody) modalBody.style.scrollBehavior = '';
         modal.classList.remove('is-open');
         const otherOpen = (searchModal && searchModal.classList.contains('is-open')) ||
           (document.getElementById('work-archive-modal') && document.getElementById('work-archive-modal').classList.contains('is-open'));
