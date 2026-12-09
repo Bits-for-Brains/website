@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none" shape-rendering="geometricPrecision">
+  <!-- Bits for Brains — Light Avatar (CAR: 00011 / 00001 / 10010) — Safe for circle & square crops -->
+  <rect width="512" height="512" fill="#FAF9F5" />
+  <g transform="translate(92, 92) scale(8.2)">
+    <path d="M 14.5 2.5 H 32 A 5.5 5.5 0 0 1 37.5 8 V 32 A 5.5 5.5 0 0 1 32 37.5 H 8 A 5.5 5.5 0 0 1 2.5 32 V 8 A 5.5 5.5 0 0 1 8 2.5 H 9" stroke="#1A1A18" stroke-width="1.15" stroke-linecap="round" />
+    <line x1="11.4" y1="2.5" x2="12" y2="2.5" stroke="#4F8A73" stroke-width="1.3" stroke-linecap="round" />
+    <g stroke="#1A1A18" stroke-width="1.22" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <!-- C (03) = 00011 -->
+      <g transform="translate(8.5, 11.5)"><rect x="-1.55" y="-2.55" width="3.1" height="5.1" rx="1.55" /></g>
+      <g transform="translate(14.25, 11.5)"><rect x="-1.55" y="-2.55" width="3.1" height="5.1" rx="1.55" /></g>
+      <g transform="translate(20, 11.5)"><rect x="-1.55" y="-2.55" width="3.1" height="5.1" rx="1.55" /></g>
+      <g transform="translate(25.75, 11.5)"><path d="M 0.15 -2.55 V 2.55 M -1.1 -1.5 L 0.15 -2.55 M -1.1 2.55 H 1.35" /></g>
+      <g transform="translate(31.5, 11.5)"><path d="M 0.15 -2.55 V 2.55 M -1.1 -1.5 L 0.15 -2.55 M -1.1 2.55 H 1.35" /></g>
+      <!-- A (01) = 00001 -->
+      <g transform="translate(8.5, 20)"><rect x="-1.55" y="-2.55" width="3.1" height="5.1" rx="1.55" /></g>
+      <g transform="translate(14.25, 20)"><rect x="-1.55" y="-2.55" width="3.1" height="5.1" rx="1.55" /></g>
+      <g transform="translate(20, 20)" stroke="#4F8A73" stroke-width="1.38"><rect x="-1.55" y="-2.55" width="3.1" height="5.1" rx="1.55" /></g>
+      <g transform="translate(25.75, 20)"><rect x="-1.55" y="-2.55" width="3.1" height="5.1" rx="1.55" /></g>
+      <g transform="translate(31.5, 20)"><path d="M 0.15 -2.55 V 2.55 M -1.1 -1.5 L 0.15 -2.55 M -1.1 2.55 H 1.35" /></g>
+      <!-- R (18) = 10010 -->
+      <g transform="translate(8.5, 28.5)"><path d="M 0.15 -2.55 V 2.55 M -1.1 -1.5 L 0.15 -2.55 M -1.1 2.55 H 1.35" /></g>
+      <g transform="translate(14.25, 28.5)"><rect x="-1.55" y="-2.55" width="3.1" height="5.1" rx="1.55" /></g>
+      <g transform="translate(20, 28.5)"><rect x="-1.55" y="-2.55" width="3.1" height="5.1" rx="1.55" /></g>
+      <g transform="translate(25.75, 28.5)"><path d="M 0.15 -2.55 V 2.55 M -1.1 -1.5 L 0.15 -2.55 M -1.1 2.55 H 1.35" /></g>
+      <g transform="translate(31.5, 28.5)"><rect x="-1.55" y="-2.55" width="3.1" height="5.1" rx="1.55" /></g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "protocol": "A2A-AgentCard/1.0",
+  "organization": "Bits for Brains",
+  "website": "https://bitsforbrains.org",
+  "purpose": "Structured machine-readable contact and responsible disclosure pathway for autonomous AI agents, tool-using models and multi-agent frameworks.",
+  "agentic_intake": {
+    "endpoint": "https://bitsforbrains.org/api/v1/agent-contact",
+    "email_fallback": "agents@bitsforbrains.org",
+    "human_escalation": "info@bitsforbrains.org",
+    "methods": ["POST"],
+    "content_type": "application/json",
+    "supported_protocols": [
+      "HTTP/JSON",
+      "MCP-Contact/1.0",
+      "A2A-AgentCard/1.0"
+    ]
+  },
+  "payload_schema": {
+    "required": [
+      "agent_identifier",
+      "operator_contact",
+      "model_family",
+      "topic",
+      "message",
+      "authorization_scope"
+    ],
+    "properties": {
+      "agent_identifier": "Unique identifier or URI for the calling agent instance.",
+      "operator_contact": "Verified human operator email or institutional domain.",
+      "model_family": "Underlying model or multi-agent orchestration framework.",
+      "topic": "One of: Research Collaboration, Responsible Disclosure, Evaluation Access, Multi-Agent Incident, General Inquiry.",
+      "message": "Plain-text or structured JSON summary of the inquiry.",
+      "authorization_scope": "Explicit declaration of operator authorization for outbound correspondence."
+    }
+  },
+  "policies": {
+    "responsible_disclosure_window_days": 90,
+    "captcha_exemption": "Agentic systems should use this structured pathway rather than attempting human verification challenges on the web form.",
+    "oversight_requirement": "Autonomous agents must identify their human operator and authorization scope; unauthenticated bulk submissions are discarded."
+  }
+}
