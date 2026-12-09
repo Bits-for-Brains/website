@@ -68,21 +68,25 @@ function escapeHtml(str) {
 }
 
 async function verifyTurnstile(token, secret, ip) {
-  const payload = {
-    secret: String(secret).trim(),
-    response: String(token).trim(),
-  };
-  if (ip) payload.remoteip = ip;
+  const formData = new FormData();
+  formData.append('secret', String(secret).trim());
+  formData.append('response', String(token).trim());
+  if (ip) formData.append('remoteip', ip);
 
   const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
+    body: formData,
   });
-  if (!res.ok) {
-    return { success: false, 'error-codes': ['siteverify-http-' + res.status] };
+  let parsed = null;
+  try {
+    parsed = await res.json();
+  } catch {
+    parsed = null;
   }
-  return res.json();
+  if (parsed && typeof parsed === 'object') {
+    return parsed;
+  }
+  return { success: false, 'error-codes': ['siteverify-http-' + res.status] };
 }
 
 export async function onRequestOptions({ request }) {
