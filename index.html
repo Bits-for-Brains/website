@@ -3428,7 +3428,7 @@
         </nav>
 
         <div class="nav-actions">
-          <button id="open-search-btn" type="button" class="nav-search-btn" aria-label="Search site" title="Search site (Cmd/Ctrl+K)">
+          <button id="open-search-btn" type="button" class="nav-search-btn" aria-label="Search research" title="Search research (Cmd/Ctrl+K)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
               <circle cx="10.75" cy="10.75" r="6.75" />
               <path stroke-linecap="round" d="M15.8 15.8L20.5 20.5" />
@@ -4207,13 +4207,13 @@
 
     <div id="search-modal-sheet" class="modal-sheet search-modal-sheet">
       <div class="search-toolbar">
-        <span id="search-modal-label" class="sr-only">Search Bits for Brains</span>
+        <span id="search-modal-label" class="sr-only">Search Bits for Brains Research</span>
         <div class="search-input-wrap">
           <svg class="search-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
             <circle cx="10.75" cy="10.75" r="6.75" />
             <path stroke-linecap="round" d="M15.8 15.8L20.5 20.5" />
           </svg>
-          <input id="site-search-input" type="search" class="search-input" placeholder="Search papers, research areas, protocol and lab information..." autocomplete="off" spellcheck="false" />
+          <input id="site-search-input" type="search" class="search-input" placeholder="Search papers, experiments, datasets and research sections..." autocomplete="off" spellcheck="false" />
           <button id="site-search-clear" type="button" class="search-clear-btn">Clear</button>
         </div>
         <button id="search-close-btn" type="button" class="modal-close-btn" aria-label="Close (Esc)" title="Close (Esc)">
@@ -4224,14 +4224,14 @@
       </div>
 
       <div class="search-filter-strip">
-        <div id="search-scope-tabs" class="search-scope-tabs" role="tablist" aria-label="Filter search results">
+        <div id="search-scope-tabs" class="search-scope-tabs" role="tablist" aria-label="Filter research results">
           <button type="button" class="search-scope-btn is-active" data-scope="all">All</button>
-          <button type="button" class="search-scope-btn" data-scope="papers">Our Research</button>
-          <button type="button" class="search-scope-btn" data-scope="research">What We Do</button>
-          <button type="button" class="search-scope-btn" data-scope="about">About the Lab</button>
-          <button type="button" class="search-scope-btn" data-scope="contact">Contact</button>
+          <button type="button" class="search-scope-btn" data-scope="paper">Papers</button>
+          <button type="button" class="search-scope-btn" data-scope="experiment">Experiments</button>
+          <button type="button" class="search-scope-btn" data-scope="dataset">Datasets</button>
+          <button type="button" class="search-scope-btn" data-scope="tool">Tools</button>
         </div>
-        <span id="search-status-meta" class="search-status-meta">Type to search the entire site</span>
+        <span id="search-status-meta" class="search-status-meta">Type to search all research</span>
       </div>
 
       <div id="search-results-body" class="search-results-body">
@@ -5237,16 +5237,18 @@
       function buildSiteSearchIndex() {
         const items = [];
 
-        // 1. Index every Working Paper & every individual paper section
+        // Index Research items (Papers, Experiments, Datasets, Tools) and their sections only
         Object.keys(PAPERS).forEach(function (pid) {
           const p = PAPERS[pid];
+          const scopeKey = p.isDataset ? 'dataset' : (p.isExperiment ? 'experiment' : (p.isTool ? 'tool' : 'paper'));
+          const catLabel = p.isDataset ? 'Dataset' : (p.isExperiment ? 'Experiment' : (p.isTool ? 'Tool' : 'Paper'));
           const allBody = p.sections.map(function (s) {
             return s.heading + ' ' + s.paragraphs.map(stripHtmlTags).join(' ');
           }).join(' ');
           items.push({
             id: 'paper-' + pid,
-            scope: 'papers',
-            catLabel: p.isDataset ? 'Dataset' : (p.isExperiment ? 'Experiment' : (p.isTool ? 'Tool' : 'Paper')),
+            scope: scopeKey,
+            catLabel: catLabel,
             isPaper: true,
             context: p.badge,
             title: p.title,
@@ -5260,8 +5262,8 @@
             const secText = sec.paragraphs.map(stripHtmlTags).join(' ');
             items.push({
               id: 'paper-' + pid + '-' + sec.id,
-              scope: 'papers',
-              catLabel: p.isDataset ? 'Dataset' : (p.isExperiment ? 'Experiment' : (p.isTool ? 'Tool' : 'Paper')),
+              scope: scopeKey,
+              catLabel: catLabel,
               isPaper: true,
               context: p.title,
               title: sec.heading,
@@ -5272,132 +5274,6 @@
             });
           });
         });
-
-        // 2. Index Hero Masthead
-        const heroTitle = document.querySelector('.hero-title');
-        const heroThesis = document.querySelector('.hero-thesis');
-        if (heroTitle && heroThesis) {
-          items.push({
-            id: 'sec-hero',
-            scope: 'about',
-            catLabel: 'Overview',
-            isPaper: false,
-            context: 'Home · Mission',
-            title: (heroTitle.getAttribute('aria-label') || heroTitle.textContent).trim(),
-            text: ((document.querySelector('.hero-subtitle') || {}).textContent || '') + ' ' + heroThesis.textContent.trim(),
-            paperId: null,
-            sectionId: null,
-            element: document.querySelector('.hero-section')
-          });
-        }
-
-        // 3. Index Our Focus: Focus Areas & 4-Stage What We Do
-        document.querySelectorAll('.pillar-cell').forEach(function (cell, idx) {
-          const num = cell.querySelector('.pillar-num');
-          const title = cell.querySelector('.pillar-title');
-          const desc = cell.querySelector('.pillar-desc');
-          if (!title) return;
-          items.push({
-            id: 'pillar-' + idx,
-            scope: 'research',
-            catLabel: 'What We Do',
-            isPaper: false,
-            context: num ? num.textContent.trim() : 'Focus Area',
-            title: title.textContent.trim(),
-            text: desc ? desc.textContent.trim() : '',
-            paperId: null,
-            sectionId: null,
-            element: cell
-          });
-        });
-
-        document.querySelectorAll('.platform-step-item').forEach(function (step, idx) {
-          const idxEl = step.querySelector('.platform-step-idx');
-          const title = step.querySelector('.platform-step-title');
-          const desc = step.querySelector('.platform-step-sub');
-          if (!title) return;
-          items.push({
-            id: 'protocol-' + idx,
-            scope: 'research',
-            catLabel: 'Our Methodology',
-            isPaper: false,
-            context: idxEl ? ('Stage ' + idxEl.textContent.trim()) : 'Our Methodology',
-            title: title.textContent.trim(),
-            text: desc ? desc.textContent.trim() : '',
-            paperId: null,
-            sectionId: null,
-            element: step
-          });
-        });
-
-        // 4. Index Our Team: Lab Overview & Leadership
-        const aboutStatement = document.querySelector('.about-statement');
-        const aboutCopy = document.querySelector('.about-copy');
-        if (aboutStatement) {
-          items.push({
-            id: 'about-briefing',
-            scope: 'about',
-            catLabel: 'About the Lab',
-            isPaper: false,
-            context: 'Mission & Approach',
-            title: aboutStatement.textContent.trim(),
-            text: aboutCopy ? aboutCopy.textContent.replace(/\s+/g, ' ').trim() : '',
-            paperId: null,
-            sectionId: null,
-            element: document.getElementById('about')
-          });
-        }
-
-        const profileCard = document.querySelector('.profile-card');
-        if (profileCard) {
-          items.push({
-            id: 'about-founder',
-            scope: 'about',
-            catLabel: 'Leadership',
-            isPaper: false,
-            context: 'About the Lab · Founder & Executive Director',
-            title: 'Daniel Friedman',
-            text: profileCard.textContent.replace(/\s+/g, ' ').trim(),
-            paperId: null,
-            sectionId: null,
-            element: profileCard
-          });
-        }
-
-        document.querySelectorAll('.value-cell').forEach(function (cell, idx) {
-          const title = cell.querySelector('.value-title');
-          const desc = cell.querySelector('.value-desc');
-          if (!title) return;
-          items.push({
-            id: 'value-' + idx,
-            scope: 'about',
-            catLabel: 'Core Principle',
-            isPaper: false,
-            context: 'About the Lab',
-            title: title.textContent.trim(),
-            text: desc ? desc.textContent.trim() : '',
-            paperId: null,
-            sectionId: null,
-            element: cell
-          });
-        });
-
-        // 5. Index Contact & Footer
-        const contactEl = document.getElementById('contact');
-        if (contactEl) {
-          items.push({
-            id: 'sec-contact',
-            scope: 'contact',
-            catLabel: 'Contact',
-            isPaper: false,
-            context: 'Correspondence & Channels',
-            title: 'Contact Bits for Brains (info@bitsforbrains.org)',
-            text: contactEl.textContent.replace(/\s+/g, ' ').trim(),
-            paperId: null,
-            sectionId: null,
-            element: contactEl
-          });
-        }
 
         searchIndex = items;
       }
@@ -5493,14 +5369,14 @@
         }
 
         // Update scope pill counts
-        const counts = { all: scored.length, papers: 0, research: 0, about: 0, contact: 0 };
+        const counts = { all: scored.length, paper: 0, experiment: 0, dataset: 0, tool: 0 };
         scored.forEach(function (s) {
           if (counts[s.item.scope] !== undefined) counts[s.item.scope]++;
         });
-        const scopeLabels = { all: 'All', papers: 'Our Research', research: 'What We Do', about: 'About the Lab', contact: 'Contact' };
+        const scopeLabels = { all: 'All', paper: 'Papers', experiment: 'Experiments', dataset: 'Datasets', tool: 'Tools' };
         searchScopeBtns.forEach(function (btn) {
           const sc = btn.getAttribute('data-scope');
-          btn.textContent = scopeLabels[sc] + ' (' + counts[sc] + ')';
+          btn.textContent = scopeLabels[sc] + ' (' + (counts[sc] || 0) + ')';
           btn.classList.toggle('is-active', sc === activeSearchScope);
         });
 
@@ -5513,7 +5389,7 @@
 
         if (searchStatusMeta) {
           if (!rawQuery) {
-            searchStatusMeta.textContent = 'Showing ' + currentSearchHits.length + ' indexed sections and papers';
+            searchStatusMeta.textContent = 'Showing ' + currentSearchHits.length + (currentSearchHits.length === 1 ? ' research item' : ' research items');
           } else {
             searchStatusMeta.textContent = currentSearchHits.length + (currentSearchHits.length === 1 ? ' result' : ' results') + ' for "' + rawQuery + '"';
           }
@@ -5521,7 +5397,7 @@
 
         let html = '';
         if (!rawQuery) {
-          const suggestions = ['open-source', 'world-model relativity', 'multi-agent', 'interpretability', 'collective misalignment', 'stigmergy', 'info@bitsforbrains.org'];
+          const suggestions = ['BFB-2026-01', 'collective misalignment', 'SwiGLU', 'pre-registration', 'Classical Sanctuaries', 'dataset'];
           html += '<div class="search-suggestions-block"><p class="search-suggestions-label">Suggested Searches</p><div class="search-suggestions-row">';
           suggestions.forEach(function (s) {
             html += '<button type="button" class="search-suggest-pill" data-suggest="' + escapeHtml(s) + '">' + escapeHtml(s) + '</button>';
