@@ -1,0 +1,21 @@
+{
+  "name": "Bits for Brains",
+  "short_name": "Bits for Brains",
+  "description": "A network interpretability research lab developing the open science, frameworks and tools to align emergent intelligence with human and ecological well-being.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF9F5",
+  "theme_color": "#FAF9F5",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
