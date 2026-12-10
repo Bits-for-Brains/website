@@ -1,0 +1,6 @@
+Contact: mailto:info@bitsforbrains.org
+Contact: mailto:agents@bitsforbrains.org
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://bitsforbrains.org/.well-known/security.txt
+Policy: https://bitsforbrains.org/.well-known/agent.json

@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bits for Brains — A Network Interpretability Research Lab</title>
   <meta name="description" content="Bits for Brains is a network interpretability research lab. We develop the open science, frameworks and tools to align emergent intelligence with human and ecological well-being." />
+  <meta name="author" content="Daniel Friedman, Bits for Brains" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="keywords" content="network interpretability, mechanistic interpretability, multi-agent alignment, collective misalignment, AI safety research, Bits for Brains, Daniel Friedman, SwiGLU interpretability" />
   <link rel="canonical" href="https://bitsforbrains.org/" />
   <meta name="theme-color" content="#FAF9F5" />
 
@@ -15,6 +18,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="agent-card" type="application/json" href="/.well-known/agent.json" />
+  <link rel="alternate" type="text/markdown" href="/llms.txt" title="Bits for Brains LLM Context" />
 
   <!-- Open Graph (iMessage, LinkedIn, Slack, Discord, WhatsApp, Bluesky, Facebook) -->
   <meta property="og:type" content="website" />
@@ -39,33 +43,119 @@
   <meta name="twitter:image" content="https://bitsforbrains.org/og-card.png" />
   <meta name="twitter:image:alt" content="Bits for Brains — A network interpretability research lab" />
 
-  <!-- Structured Data (Google Search & Knowledge Panels) -->
+  <!-- Structured Data (Google Search, Scholar & Knowledge Panels) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ResearchOrganization",
-    "name": "Bits for Brains",
-    "url": "https://bitsforbrains.org/",
-    "logo": "https://bitsforbrains.org/icon-512.png",
-    "image": "https://bitsforbrains.org/og-card.png",
-    "description": "A network interpretability research lab developing the open science, frameworks and tools to align emergent intelligence with human and ecological well-being.",
-    "founder": {
-      "@type": "Person",
-      "name": "Daniel Friedman",
-      "jobTitle": "Founder & Lead Researcher",
-      "sameAs": [
-        "https://orcid.org/0009-0004-9739-2502",
-        "https://www.linkedin.com/in/aisafetypgm/",
-        "https://github.com/dfried615"
-      ]
-    },
-    "email": "info@bitsforbrains.org",
-    "sameAs": [
-      "https://github.com/bits4brains",
-      "https://zenodo.org/communities/bitsforbrains",
-      "https://huggingface.co/bits4brains",
-      "https://bsky.app/profile/bitsforbrains.org",
-      "https://x.com/bitsforbrains01"
+    "@graph": [
+      {
+        "@type": "ResearchOrganization",
+        "@id": "https://bitsforbrains.org/#organization",
+        "name": "Bits for Brains",
+        "alternateName": "B4B",
+        "url": "https://bitsforbrains.org/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bitsforbrains.org/icon-512.png",
+          "width": 512,
+          "height": 512
+        },
+        "image": "https://bitsforbrains.org/og-card.png",
+        "description": "A network interpretability research lab developing the open science, frameworks and tools to align emergent intelligence with human and ecological well-being.",
+        "email": "info@bitsforbrains.org",
+        "knowsAbout": [
+          "Model Interpretability",
+          "Network Interpretability",
+          "Multi-Agent Systems",
+          "Technical AI Alignment",
+          "Collective Misalignment",
+          "Mechanistic Interpretability"
+        ],
+        "founder": {
+          "@type": "Person",
+          "@id": "https://bitsforbrains.org/#daniel-friedman",
+          "name": "Daniel Friedman",
+          "jobTitle": "Founder & Lead Researcher",
+          "identifier": "https://orcid.org/0009-0004-9739-2502",
+          "sameAs": [
+            "https://orcid.org/0009-0004-9739-2502",
+            "https://www.linkedin.com/in/aisafetypgm/",
+            "https://github.com/dfried615"
+          ]
+        },
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "contactType": "research inquiries",
+            "email": "info@bitsforbrains.org",
+            "url": "https://bitsforbrains.org/#contact"
+          },
+          {
+            "@type": "ContactPoint",
+            "contactType": "AI agent intake and responsible disclosure",
+            "email": "agents@bitsforbrains.org",
+            "url": "https://bitsforbrains.org/.well-known/agent.json"
+          }
+        ],
+        "sameAs": [
+          "https://github.com/bits4brains",
+          "https://zenodo.org/communities/bitsforbrains",
+          "https://huggingface.co/bits4brains",
+          "https://bsky.app/profile/bitsforbrains.org",
+          "https://x.com/bitsforbrains01"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://bitsforbrains.org/#website",
+        "url": "https://bitsforbrains.org/",
+        "name": "Bits for Brains",
+        "description": "A network interpretability research lab developing the open science, frameworks and tools to align emergent intelligence with human and ecological well-being.",
+        "publisher": {
+          "@id": "https://bitsforbrains.org/#organization"
+        },
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://bitsforbrains.org/#research-list",
+        "name": "Bits for Brains Research",
+        "itemListElement": [
+          {
+            "@type": "ScholarlyArticle",
+            "position": 1,
+            "name": "Collective Misalignment Among Authorized Editorial Agents",
+            "author": { "@id": "https://bitsforbrains.org/#daniel-friedman" },
+            "publisher": { "@id": "https://bitsforbrains.org/#organization" },
+            "url": "https://bitsforbrains.org/#paper/collective-misalignment"
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "position": 2,
+            "name": "How Language, Code and Counterpart Shape AI World Models",
+            "author": { "@id": "https://bitsforbrains.org/#daniel-friedman" },
+            "publisher": { "@id": "https://bitsforbrains.org/#organization" },
+            "url": "https://bitsforbrains.org/#paper/language-audience-study"
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "position": 3,
+            "name": "Ghost at the Switch: Quantum AI and the Death of Because",
+            "author": { "@id": "https://bitsforbrains.org/#daniel-friedman" },
+            "publisher": { "@id": "https://bitsforbrains.org/#organization" },
+            "url": "https://bitsforbrains.org/#paper/ghost-at-the-switch"
+          },
+          {
+            "@type": "Dataset",
+            "position": 4,
+            "name": "Linguistic & Counterpart World-Model Relativity Dataset",
+            "creator": { "@id": "https://bitsforbrains.org/#daniel-friedman" },
+            "publisher": { "@id": "https://bitsforbrains.org/#organization" },
+            "license": "https://creativecommons.org/licenses/by/4.0/",
+            "url": "https://bitsforbrains.org/#paper/bfb-2026-01-dataset"
+          }
+        ]
+      }
     ]
   }
   </script>

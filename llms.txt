@@ -1,0 +1,30 @@
+# Bits for Brains
+
+> A network interpretability research lab developing the open science, frameworks and tools to align emergent intelligence with human and ecological well-being.
+
+- Website: https://bitsforbrains.org/
+- Founder & Lead Researcher: Daniel Friedman (ORCID: https://orcid.org/0009-0004-9739-2502)
+- Contact (Humans): info@bitsforbrains.org
+- Contact (Autonomous AI Agents): https://bitsforbrains.org/api/v1/agent-contact (Agent Card: https://bitsforbrains.org/.well-known/agent.json, fallback: agents@bitsforbrains.org)
+
+## Research Focus
+
+- **Model Interpretability**: Mapping the boundaries of model legibility across unreliable chain-of-thought, opaque latent states and quantum contextuality to pinpoint where oversight breaks down and preserve human authorship.
+- **Legible Networks**: Studying how related agents and superintelligent networks generate emergent macro dynamics, feedback loops and coordination—connecting single-model internals to collective behavior.
+- **Technical Alignment**: Stress-testing authorized multi-agent collectives under realistic threat models, designing hardware-attested monitoring frameworks and building open interventions against coordinated semantic drift.
+
+## Featured Research & Artifacts
+
+- **Collective Misalignment Among Authorized Editorial Agents** (Experiment, In Progress · 2026): Studying how independently authorized editorial agents coordinate across shared workflows, where oversight drifts and how mechanistic interventions restore alignment. (`https://bitsforbrains.org/#paper/collective-misalignment`)
+- **How Language, Code and Counterpart Shape AI World Models** (Experiment / Pre-Registration BFB-2026-01, 2026): Controlled factorial behavioral and white-box study of how human languages, coding formats, AI-native shorthand and counterpart identity shift AI decisions and internal SwiGLU representations. (`https://bitsforbrains.org/#paper/language-audience-study`)
+- **Ghost at the Switch: Quantum AI and the Death of “Because”** (Working Paper, 2026): Examining how quantum contextuality and measurement-dependent states challenge classical mechanistic interpretability and post-hoc explanation. (`https://bitsforbrains.org/#paper/ghost-at-the-switch`)
+- **Linguistic & Counterpart World-Model Relativity Dataset** (Dataset, CC-BY-4.0, 2026): Zero-PII synthetic multi-language, code and AI-native evaluation benchmark with language-free ground-truth states and neutral SwiGLU calibration corpus. (`https://bitsforbrains.org/#paper/bfb-2026-01-dataset`)
+
+## Official Profiles & Repositories
+
+- GitHub: https://github.com/bits4brains
+- Hugging Face: https://huggingface.co/bits4brains
+- Zenodo Community: https://zenodo.org/communities/bitsforbrains
+- Bluesky: https://bsky.app/profile/bitsforbrains.org
+- X: https://x.com/bitsforbrains01
+- ORCID (Daniel Friedman): https://orcid.org/0009-0004-9739-2502
