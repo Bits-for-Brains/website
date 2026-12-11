@@ -238,6 +238,30 @@
   }
   </script>
 
+  <!-- Always snap reloads & section hashes back to the top of the main index -->
+  <script>
+    (function () {
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      var navEntries = (typeof performance !== 'undefined' && performance.getEntriesByType)
+        ? performance.getEntriesByType('navigation')
+        : [];
+      var navType = (navEntries && navEntries.length) ? navEntries[0].type : '';
+      var isReload = navType === 'reload' || (typeof performance !== 'undefined' && performance.navigation && performance.navigation.type === 1);
+      var hash = window.location.hash || '';
+      var isPaperDeepLink = hash.indexOf('#paper/') === 0;
+      if (isReload || !isPaperDeepLink) {
+        if (hash) {
+          try {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+          } catch (e) {}
+        }
+        window.__b4bForceTop = true;
+      }
+    })();
+  </script>
+
   <!-- ===================================================================== -->
   <!-- GOOGLE FONTS: Source Serif 4 (Goodfire Display), Inter (Suisse Alt),  -->
   <!--               IBM Plex Mono (Goodfire Technical / Diagram Mono)       -->
@@ -5407,9 +5431,9 @@
           scrollTargetLock = null;
         }
 
-        if (history && typeof history.replaceState === 'function' && hash) {
+        if (history && typeof history.replaceState === 'function' && window.location.hash) {
           try {
-            history.replaceState(null, '', hash === '#top' ? window.location.pathname + window.location.search : hash);
+            history.replaceState(null, '', window.location.pathname + window.location.search);
           } catch (err) {}
         }
 
@@ -6034,7 +6058,9 @@
         activePaperId = null;
 
         if (updateHash !== false && window.location.hash.indexOf('#paper/') === 0) {
-          window.history.pushState(null, '', '#work');
+          try {
+            window.history.replaceState(null, '', window.location.pathname + window.location.search);
+          } catch (err) {}
         }
 
         if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
@@ -10931,7 +10957,30 @@
       if (!prefersReducedMotion) {
         animFrameId = window.requestAnimationFrame(drawSignalCanvas);
       }
-      syncModalWithHash();
+      function snapToMainIndexTop() {
+        document.documentElement.style.scrollBehavior = 'auto';
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+        requestAnimationFrame(function () {
+          window.scrollTo(0, 0);
+          document.documentElement.scrollTop = 0;
+          document.body.scrollTop = 0;
+          document.documentElement.style.scrollBehavior = '';
+          setActiveNavHref(null);
+          updateNavScrollSpy();
+        });
+      }
+
+      if (window.__b4bForceTop) {
+        snapToMainIndexTop();
+        window.addEventListener('load', snapToMainIndexTop, { once: true });
+        window.addEventListener('pageshow', function (e) {
+          if (e.persisted || window.__b4bForceTop) snapToMainIndexTop();
+        });
+      } else {
+        syncModalWithHash();
+      }
     })();
   </script>
 </body>
