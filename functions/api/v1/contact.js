@@ -124,7 +124,7 @@ export async function onRequestPost({ request, env }) {
   // Silent honeypot trap for automated spam bots
   if (typeof data.website === 'string' && data.website.trim().length > 0) {
     return jsonResponse(
-      { ok: true, id: 'bfb-accepted', received_at: new Date().toISOString() },
+      { ok: true, id: 'b4b-accepted', received_at: new Date().toISOString() },
       200,
       request
     );
@@ -192,7 +192,7 @@ export async function onRequestPost({ request, env }) {
     );
   }
 
-  const intakeId = 'bfb-msg-' + crypto.randomUUID().slice(0, 8);
+  const intakeId = 'b4b-msg-' + crypto.randomUUID().slice(0, 8);
   const receivedAt = new Date().toISOString();
   const recipient = (env && env.CONTACT_TO_EMAIL) || 'info@bitsforbrains.org';
   const fromAddress = (env && env.MAIL_FROM) || 'Bits for Brains <noreply@bitsforbrains.org>';

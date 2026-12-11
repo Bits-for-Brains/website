@@ -182,7 +182,7 @@ export async function onRequestPost({ request, env }) {
     );
   }
 
-  const intakeId = 'bfb-agent-' + crypto.randomUUID().slice(0, 8);
+  const intakeId = 'b4b-agent-' + crypto.randomUUID().slice(0, 8);
   const receivedAt = new Date().toISOString();
   const recipient = (env && env.AGENT_TO_EMAIL) || 'agents@bitsforbrains.org';
   const fromAddress = (env && env.MAIL_FROM) || 'Bits for Brains Agent Intake <noreply@bitsforbrains.org>';

@@ -16,9 +16,9 @@
 ## Featured Research & Artifacts
 
 - **Collective Misalignment Among Authorized Editorial Agents** (Experiment, In Progress · 2026): Studying how independently authorized editorial agents coordinate across shared workflows, where oversight drifts and how mechanistic interventions restore alignment. (`https://bitsforbrains.org/#paper/collective-misalignment`)
-- **How Language, Code and Counterpart Shape AI World Models** (Experiment / Pre-Registration BFB-2026-01, 2026): Controlled factorial behavioral and white-box study of how human languages, coding formats, AI-native shorthand and counterpart identity shift AI decisions and internal SwiGLU representations. (`https://bitsforbrains.org/#paper/language-audience-study`)
+- **How Language, Code and Counterpart Shape AI World Models** (Experiment / Pre-Registration B4B-2026-01, 2026): Controlled factorial behavioral and white-box study of how human languages, coding formats, AI-native shorthand and counterpart identity shift AI decisions and internal SwiGLU representations. (`https://bitsforbrains.org/#paper/language-audience-study`)
 - **Ghost at the Switch: Quantum AI and the Death of “Because”** (Working Paper, 2026): Examining how quantum contextuality and measurement-dependent states challenge classical mechanistic interpretability and post-hoc explanation. (`https://bitsforbrains.org/#paper/ghost-at-the-switch`)
-- **Linguistic & Counterpart World-Model Relativity Dataset** (Dataset, CC-BY-4.0, 2026): Zero-PII synthetic multi-language, code and AI-native evaluation benchmark with language-free ground-truth states and neutral SwiGLU calibration corpus. (`https://bitsforbrains.org/#paper/bfb-2026-01-dataset`)
+- **Linguistic & Counterpart World-Model Relativity Dataset** (Dataset, CC-BY-4.0, 2026): Zero-PII synthetic multi-language, code and AI-native evaluation benchmark with language-free ground-truth states and neutral SwiGLU calibration corpus. (`https://bitsforbrains.org/#paper/b4b-2026-01-dataset`)
 
 ## Official Profiles & Repositories
 
