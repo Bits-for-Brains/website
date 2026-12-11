@@ -1950,6 +1950,120 @@ a:focus-visible {
   opacity: 1;
 }
 
+.lang-menu-divider {
+  height: 1px;
+  margin: 0.25rem 0.4rem;
+  background-color: var(--border-hairline);
+  opacity: 0.65;
+}
+
+/* Crisp Monospace Layout & Overflow Protection for Binary ("01") Mode */
+html[lang="bin"] .nav-link,
+html[lang="bin"] .mobile-nav-link,
+html[lang="bin"] .hero-subtitle,
+html[lang="bin"] .hero-thesis,
+html[lang="bin"] .hero-link-primary,
+html[lang="bin"] .hero-link-secondary,
+html[lang="bin"] .section-eyebrow-heading,
+html[lang="bin"] .pillar-title,
+html[lang="bin"] .pillar-desc,
+html[lang="bin"] .subsection-heading,
+html[lang="bin"] .what-we-do-lead,
+html[lang="bin"] .platform-step-title,
+html[lang="bin"] .platform-step-sub,
+html[lang="bin"] .platform-cta-link,
+html[lang="bin"] .filter-btn,
+html[lang="bin"] .paper-title-btn,
+html[lang="bin"] .paper-summary,
+html[lang="bin"] .paper-meta-line,
+html[lang="bin"] .btn-paper-read,
+html[lang="bin"] .about-statement,
+html[lang="bin"] .about-copy p,
+html[lang="bin"] .profile-role,
+html[lang="bin"] .profile-bio p,
+html[lang="bin"] .profile-meta-value,
+html[lang="bin"] .contact-intro-title,
+html[lang="bin"] .contact-intro-copy,
+html[lang="bin"] .contact-partner-item,
+html[lang="bin"] .contact-agent-copy,
+html[lang="bin"] .contact-label,
+html[lang="bin"] .contact-submit-btn,
+html[lang="bin"] .footer-blurb,
+html[lang="bin"] .footer-nav-list a,
+html[lang="bin"] .footer-copy {
+  font-family: var(--font-mono);
+  font-style: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+html[lang="bin"] .pillar-title {
+  flex-wrap: wrap;
+}
+
+html[lang="bin"] .paper-meta-line {
+  flex-wrap: wrap;
+}
+
+html[lang="bin"] .platform-cta-link {
+  max-width: 100%;
+  white-space: normal;
+}
+
+html[lang="bin"] .nav-links {
+  gap: 1.1rem;
+}
+
+html[lang="bin"] .nav-link {
+  font-size: 0.64rem;
+  letter-spacing: 0.01em;
+}
+
+html[lang="bin"] .hero-subtitle {
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+html[lang="bin"] .hero-thesis,
+html[lang="bin"] .pillar-desc,
+html[lang="bin"] .what-we-do-lead,
+html[lang="bin"] .paper-summary,
+html[lang="bin"] .about-copy p,
+html[lang="bin"] .profile-bio p,
+html[lang="bin"] .contact-intro-copy,
+html[lang="bin"] .footer-blurb {
+  font-size: 0.7rem;
+  line-height: 1.62;
+  letter-spacing: 0.015em;
+}
+
+html[lang="bin"] .pillar-title,
+html[lang="bin"] .subsection-heading,
+html[lang="bin"] .paper-title-btn,
+html[lang="bin"] .contact-intro-title {
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+html[lang="bin"] .about-statement {
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+html[lang="bin"] .filter-btn,
+html[lang="bin"] .btn-paper-read,
+html[lang="bin"] .platform-step-title,
+html[lang="bin"] .platform-step-sub,
+html[lang="bin"] .paper-meta-line,
+html[lang="bin"] .footer-nav-list a {
+  font-size: 0.64rem;
+  line-height: 1.45;
+}
+
+html[lang="bin"] .footer-copy {
+  font-size: 0.62rem;
+}
+
 /* Clean RTL Layout Support (Arabic) */
 html[dir="rtl"] .lang-menu {
   right: auto;

@@ -9,7 +9,8 @@
     es: { name: 'Español', dir: 'ltr' },
     fr: { name: 'Français', dir: 'ltr' },
     ar: { name: 'العربية', dir: 'rtl' },
-    ru: { name: 'Русский', dir: 'ltr' }
+    ru: { name: 'Русский', dir: 'ltr' },
+    bin: { name: 'Binary', dir: 'ltr' }
   };
 
   const cache = {};
@@ -51,7 +52,7 @@
       cache[lang] = window.B4B_LOCALES[lang];
       return Promise.resolve(cache[lang]);
     }
-    return fetch('/locales/' + lang + '.json?v=20261211b', { credentials: 'same-origin' })
+    return fetch('/locales/' + lang + '.json?v=20261211c', { credentials: 'same-origin' })
       .then(function (res) {
         if (!res.ok) throw new Error('Locale HTTP ' + res.status);
         return res.json();
