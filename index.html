@@ -2094,6 +2094,12 @@
     /* ===================================================================== */
     /* 7. PUBLICATION-GRADE ARCHIVAL PAPER-READER MODAL                      */
     /* ===================================================================== */
+    html.modal-scroll-lock,
+    body.modal-scroll-lock {
+      overflow: hidden !important;
+      overscroll-behavior: none !important;
+    }
+
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -2102,6 +2108,7 @@
       align-items: center;
       justify-content: center;
       padding: 0;
+      overscroll-behavior: none;
     }
 
     .modal-overlay.is-open {
@@ -2125,6 +2132,8 @@
       background-color: rgba(20, 20, 18, 0.42);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
+      overscroll-behavior: none;
+      touch-action: none;
     }
 
     .modal-sheet {
@@ -2277,6 +2286,7 @@
       background-color: rgba(245, 243, 236, 0.55);
       padding: 1.4rem 1.25rem;
       overflow-y: auto;
+      overscroll-behavior: contain;
     }
 
     @media (min-width: 900px) {
@@ -2350,6 +2360,7 @@
       overflow-x: hidden;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
       padding: 2.25rem 1.5rem 3.5rem;
       scroll-behavior: smooth;
     }
@@ -5238,6 +5249,64 @@
 
       const modalTocSidebar = document.querySelector('.modal-toc-sidebar');
 
+      function getTopmostOpenModal() {
+        if (modal && modal.classList.contains('is-open')) return modal;
+        const archiveEl = document.getElementById('work-archive-modal');
+        if (archiveEl && archiveEl.classList.contains('is-open')) return archiveEl;
+        const searchEl = document.getElementById('search-modal');
+        if (searchEl && searchEl.classList.contains('is-open')) return searchEl;
+        return null;
+      }
+
+      function syncBackgroundScrollLock() {
+        const anyOpen = Boolean(getTopmostOpenModal());
+        document.documentElement.classList.toggle('modal-scroll-lock', anyOpen);
+        document.body.classList.toggle('modal-scroll-lock', anyOpen);
+        document.documentElement.style.overflow = anyOpen ? 'hidden' : '';
+        document.body.style.overflow = anyOpen ? 'hidden' : '';
+      }
+
+      function getAllowedModalScroller(target, activeModal) {
+        if (!target || !activeModal || !target.closest) return null;
+        if (!activeModal.contains(target)) return null;
+        return target.closest('#paper-modal-body, .modal-toc-sidebar, .modal-toc-mobile, .reader-table-wrap, .search-results-body, .work-archive-body');
+      }
+
+      document.addEventListener('wheel', function (e) {
+        const activeModal = getTopmostOpenModal();
+        if (!activeModal) return;
+        const scroller = getAllowedModalScroller(e.target, activeModal);
+        if (!scroller) {
+          e.preventDefault();
+          return;
+        }
+        // Prevent scroll chaining to background page when hitting top/bottom bounds
+        const canScrollY = scroller.scrollHeight > scroller.clientHeight + 1;
+        const canScrollX = scroller.scrollWidth > scroller.clientWidth + 1;
+        if (Math.abs(e.deltaY) >= Math.abs(e.deltaX)) {
+          if (!canScrollY) {
+            e.preventDefault();
+            return;
+          }
+          const atTop = scroller.scrollTop <= 0 && e.deltaY < 0;
+          const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1 && e.deltaY > 0;
+          if (atTop || atBottom) {
+            e.preventDefault();
+          }
+        } else if (!canScrollX) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      document.addEventListener('touchmove', function (e) {
+        const activeModal = getTopmostOpenModal();
+        if (!activeModal) return;
+        const scroller = getAllowedModalScroller(e.target, activeModal);
+        if (!scroller) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
       function updateReadingProgress() {
         if (!modalBody || !progressBar) return;
         const maxScroll = modalBody.scrollHeight - modalBody.clientHeight;
@@ -5343,7 +5412,7 @@
         });
 
         modal.classList.add('is-open');
-        document.body.style.overflow = 'hidden';
+        syncBackgroundScrollLock();
         resetPaperModalPosition();
 
         requestAnimationFrame(function () {
@@ -5371,9 +5440,7 @@
         resetPaperModalPosition();
         if (modalBody) modalBody.style.scrollBehavior = '';
         modal.classList.remove('is-open');
-        const otherOpen = (searchModal && searchModal.classList.contains('is-open')) ||
-          (document.getElementById('work-archive-modal') && document.getElementById('work-archive-modal').classList.contains('is-open'));
-        if (!otherOpen) document.body.style.overflow = '';
+        syncBackgroundScrollLock();
         activePaperId = null;
 
         if (updateHash !== false && window.location.hash.indexOf('#paper/') === 0) {
@@ -5758,7 +5825,7 @@
         searchLastFocus = document.activeElement;
         activeSearchScope = 'all';
         searchModal.classList.add('is-open');
-        document.body.style.overflow = 'hidden';
+        syncBackgroundScrollLock();
         renderSearchResults();
         setTimeout(function () {
           if (searchInput) {
@@ -5771,10 +5838,7 @@
       function closeSearchModal() {
         if (!searchModal || !searchModal.classList.contains('is-open')) return;
         searchModal.classList.remove('is-open');
-        const workArchiveEl = document.getElementById('work-archive-modal');
-        if ((!modal || !modal.classList.contains('is-open')) && (!workArchiveEl || !workArchiveEl.classList.contains('is-open'))) {
-          document.body.style.overflow = '';
-        }
+        syncBackgroundScrollLock();
         if (searchLastFocus && typeof searchLastFocus.focus === 'function') {
           searchLastFocus.focus();
         }
@@ -6331,7 +6395,7 @@
         activeWorkArchiveCat = initialCategory || 'all';
         if (workArchiveInput) workArchiveInput.value = '';
         workArchiveModal.classList.add('is-open');
-        document.body.style.overflow = 'hidden';
+        syncBackgroundScrollLock();
         renderWorkArchive();
         if (workArchiveBody) workArchiveBody.scrollTop = 0;
         if (focusSearch !== false) {
@@ -6344,9 +6408,7 @@
       function closeWorkArchiveModal(restoreFocus) {
         if (!workArchiveModal || !workArchiveModal.classList.contains('is-open')) return;
         workArchiveModal.classList.remove('is-open');
-        if ((!modal || !modal.classList.contains('is-open')) && (!searchModal || !searchModal.classList.contains('is-open'))) {
-          document.body.style.overflow = '';
-        }
+        syncBackgroundScrollLock();
         if (restoreFocus !== false && workArchiveLastFocus && typeof workArchiveLastFocus.focus === 'function') {
           workArchiveLastFocus.focus();
         }
