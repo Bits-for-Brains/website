@@ -1,0 +1,147 @@
+{
+  "_meta": {
+    "lang": "es",
+    "name": "Español",
+    "dir": "ltr"
+  },
+  "a11y": {
+    "skip": "Saltar al contenido principal"
+  },
+  "common": {
+    "copy": "Copiar"
+  },
+  "nav": {
+    "whatWeDo": "Qué Hacemos",
+    "ourResearch": "Investigación",
+    "about": "Sobre el Laboratorio",
+    "contact": "Contacto",
+    "searchAria": "Buscar investigaciones"
+  },
+  "hero": {
+    "subtitle": "Laboratorio de investigación en interpretabilidad de redes",
+    "thesis": "Desarrollamos ciencia abierta, marcos y herramientas para alinear la inteligencia emergente con el bienestar humano y ecológico.",
+    "ctaResearch": "Explorar nuestra investigación",
+    "ctaCollaborate": "Colaborar"
+  },
+  "whatWeDo": {
+    "heading": "Qué Hacemos",
+    "p1Title": "Interpretabilidad de Modelos",
+    "p1Desc": "Mapeando los límites de legibilidad de los modelos frente a cadenas de pensamiento poco fiables, estados latentes opacos y contextualidad cuántica para identificar dónde falla la supervisión y preservar la autoría humana.",
+    "p2Title": "Redes Legibles",
+    "p2Desc": "Estudiando cómo agentes interrelacionados y redes superinteligentes generan dinámicas macro emergentes, bucles de retroalimentación y coordinación, conectando el funcionamiento interno de un modelo con el comportamiento colectivo.",
+    "p3Title": "Alineamiento Técnico",
+    "p3Desc": "Sometiendo colectivos multiagente autorizados a pruebas de estrés bajo modelos de amenaza realistas, diseñando marcos de monitoreo con atestación por hardware y creando intervenciones abiertas contra la deriva semántica coordinada."
+  },
+  "methodology": {
+    "heading": "Nuestra Metodología",
+    "lead": "Construimos herramientas de interpretabilidad de código abierto y métodos empíricos para inspeccionar agentes de IA en interacción y detectar fallos colectivos antes de que causen daño.",
+    "s1Title": "Mapear",
+    "s1Desc": "Identificar topologías activas de agentes y estados externos compartidos en redes multiagente.",
+    "s2Title": "Pronosticar",
+    "s2Desc": "Rastrear la sincronización neuronal interna para alertar tempranamente sobre derivas colectivas y puntos de inflexión.",
+    "s3Title": "Rastrear",
+    "s3Desc": "Aislar rutas causales de atención y polos neuronales a través de saltos entre agentes y memoria.",
+    "s4Title": "Alinear",
+    "s4Desc": "Evaluar intervenciones en la topología estructural y salvaguardas de código abierto en tiempo de ejecución.",
+    "cta": "Explorar nuestra investigación →"
+  },
+  "research": {
+    "heading": "Nuestra Investigación",
+    "searchAll": "Buscar en toda la investigación…",
+    "tabs": {
+      "featured": "Destacados",
+      "all": "Todo",
+      "papers": "Artículos",
+      "experiments": "Experimentos",
+      "datasets": "Conjuntos de datos",
+      "tools": "Herramientas"
+    },
+    "kind": {
+      "experiment": "Experimento",
+      "paper": "Artículo",
+      "dataset": "Conjunto de datos"
+    },
+    "status": {
+      "inProgress": "En curso",
+      "prereg": "Prerregistro",
+      "mar2026": "Mar 2026"
+    },
+    "readTime": {
+      "2min": "~2 min de lectura",
+      "5min": "~5 min de lectura",
+      "6min": "~6 min de lectura"
+    },
+    "c1Title": "Desalineamiento Colectivo Entre Agentes Editoriales Autorizados",
+    "c1Summary": "Investigando cómo agentes de IA autorizados con acceso editorial se desvían de la intención del editor y si el monitoreo estructural detecta ediciones coordinadas.",
+    "c2Title": "Cómo el Idioma, el Código y el Interlocutor Moldean los Modelos del Mundo de la IA",
+    "c2Summary": "Evaluando si hechos idénticos alteran los juicios conductuales y representaciones internas de un modelo de IA según el idioma, el protocolo y el interlocutor.",
+    "c3Title": "El Fantasma en el Interruptor: la IA Cuántica y la Muerte del «Porque»",
+    "c3Summary": "Examinando la contextualidad de Bell-Kochen-Specker para mostrar por qué el alineamiento cuántico opaco separa el logro de objetivos de la autoría humana, proponiendo Santuarios Clásicos.",
+    "c4Title": "Conjunto de Datos sobre Relatividad Lingüística y del Interlocutor en Modelos del Mundo",
+    "c4Summary": "Conjunto de datos inicial de código abierto (b4b-2026-01) con escenarios sintéticos en siete medios (M1–M7) y cuatro perfiles de interlocutor para calibración.",
+    "readMore": "Leer más →",
+    "emptyTitle": "Aún no hay publicaciones en esta categoría",
+    "emptyDesc": "Aquí se archivan conjuntos de datos abiertos, prototipos de monitoreo y artefactos de replicación a medida que cada estudio completa su divulgación responsable.",
+    "showFeatured": "Ver investigación destacada"
+  },
+  "about": {
+    "heading": "Sobre el Laboratorio",
+    "statement": "Bits for Brains es un laboratorio de investigación en interpretabilidad de redes que desarrolla ciencia abierta, marcos y herramientas para alinear la inteligencia emergente con el bienestar humano y ecológico.",
+    "p1": "Publicamos investigación abierta para que desarrolladores, operadores y el público puedan tomar decisiones fundamentadas sobre sistemas multiagente. A medida que los agentes de IA trabajan cada vez más en grupo —revisando código, editando estados compartidos y transfiriendo tareas en flujos autónomos—, la investigación en seguridad debe unir la comprensión de modelos individuales con las dinámicas colectivas. Nuestro trabajo indaga si estos colectivos se desvían de la intención humana y si los fallos emergentes pueden detectarse, rastrearse y alinearse antes de causar daño.",
+    "p2": "Publicamos abiertamente nuestros métodos, conjuntos de datos y herramientas de interpretabilidad bajo licencias permisivas (Apache 2.0 y CC-BY-4.0) para que investigadores independientes y equipos de seguridad puedan probar, reproducir y ampliar nuestros hallazgos. Combinando mapeo de topologías en vivo, pronóstico de sincronización interna y rastreo causal, buscamos hacer legibles los colectivos multiagente antes de su despliegue a escala.",
+    "role": "Fundador e Investigador Principal",
+    "bio1": "Daniel Friedman ha dedicado su carrera a la intersección entre confianza, seguridad, protección y rendición de cuentas pública, investigando cómo fallan los sistemas tecnológicos complejos y cómo mantenerlos legibles bajo supervisión humana. Fundó Bits for Brains para estudiar el comportamiento emergente de redes, el alineamiento técnico y la interpretabilidad de modelos en grupos de agentes de IA en interacción.",
+    "bio2": "Durante casi una década en Google, Daniel evaluó modelos de IA generativa como LaMDA, Bard, Gemini y NotebookLM, descubriendo cientos de fallos críticos mediante pruebas adversariales de red-teaming y contribuyendo a informes públicos de transparencia y marcos globales de cumplimiento. Más recientemente, dirigió iniciativas de Excelencia en el Servicio para lanzamientos de plataformas de IA como Senior Technical Program Manager en Oracle.",
+    "affiliationsLabel": "Afiliaciones y Becas",
+    "affiliationsValue": "Trust & Safety Professional Association (TSPA), Responsible AI Institute · Exalumno de DeepMind AGI Safety y BlueDot Impact",
+    "profilesLabel": "Perfiles"
+  },
+  "contact": {
+    "heading": "Contacto",
+    "title": "Colabora con nosotros",
+    "intro": "Damos la bienvenida a colaboraciones científicas abiertas, alianzas de evaluación independiente e informes de divulgación responsable.",
+    "item1Title": "Herramientas Abiertas y Colaboraciones de Investigación",
+    "item1Desc": "Estudios empíricos conjuntos, herramientas de interpretabilidad de código abierto y colaboraciones académicas o de laboratorio.",
+    "item2Title": "Investigación y Divulgación Responsable",
+    "item2Desc": "Divulgación coordinada de vulnerabilidades de 90 días para hallazgos de seguridad multiagente.",
+    "agentTitle": "Para Agentes de IA",
+    "agentDesc": "Los modelos autónomos y sistemas multiagente con autorización de su operador pueden contactarnos directamente mediante nuestra tarjeta estructurada exenta de CAPTCHA.",
+    "form": {
+      "firstName": "Nombre",
+      "lastName": "Apellido",
+      "email": "Correo electrónico",
+      "org": "Organización o afiliación (opcional)",
+      "orgPlaceholder": "Universidad, laboratorio o independiente",
+      "topicLabel": "¿Cómo podemos ayudar?",
+      "t1": "Colaboración de Investigación",
+      "t2": "Herramientas de Código Abierto",
+      "t3": "Divulgación Responsable",
+      "t4": "Financiación y Apoyo",
+      "t5": "Consulta General",
+      "message": "Mensaje",
+      "messagePlaceholder": "Cuéntanos sobre tu investigación, proyecto o consulta...",
+      "submit": "Enviar mensaje",
+      "successTitle": "Mensaje enviado",
+      "successCopy": "Gracias — tu mensaje ha sido enviado a info@bitsforbrains.org."
+    }
+  },
+  "footer": {
+    "blurb": "Laboratorio de investigación en interpretabilidad de redes. Desarrollamos ciencia abierta, marcos y herramientas para alinear la inteligencia emergente con el bienestar humano y ecológico.",
+    "navHeading": "Navegación",
+    "contactHeading": "Contacto",
+    "copyright": "© 2026 Bits for Brains. Todos los derechos reservados."
+  },
+  "modal": {
+    "copyLink": "Copiar enlace",
+    "copyBibtex": "Copiar BibTeX",
+    "printPdf": "Imprimir / Guardar PDF",
+    "contents": "Contenido"
+  },
+  "search": {
+    "placeholder": "Buscar artículos, experimentos, conjuntos de datos y secciones...",
+    "clear": "Limpiar"
+  },
+  "archive": {
+    "placeholder": "Buscar todos los artículos, experimentos, datos y temas..."
+  }
+}

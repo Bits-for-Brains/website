@@ -254,18 +254,18 @@
   <!-- ===================================================================== -->
   <!-- SELF-CONTAINED VANILLA CSS: Austere Editorial Design System           -->
   <!-- ===================================================================== -->
-  <link rel="stylesheet" href="/assets/styles.css?v=20261211" />
+  <link rel="stylesheet" href="/assets/styles.css?v=20261211b" />
 </head>
 
 <body id="top">
-  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <a href="#main-content" class="skip-link" data-i18n="a11y.skip">Skip to main content</a>
 
   <!-- ===================================================================== -->
   <!-- 1. STICKY NAVIGATION BAR                                              -->
   <!-- ===================================================================== -->
   <header class="site-header">
     <div class="container nav-inner">
-      <a href="#top" class="brand-link">
+      <a href="#top" class="brand-link" dir="ltr">
         <!-- Bits for Brains "WHY" Binary Logo Mark (W=10111, H=01000, Y=11001) -->
         <svg class="brand-globe" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" shape-rendering="geometricPrecision" aria-hidden="true">
           <rect x="1.5" y="1.5" width="37" height="37" rx="7" fill="#FAF9F5" />
@@ -294,14 +294,14 @@
 
       <div class="nav-right">
         <nav class="nav-links" aria-label="Primary Navigation">
-          <a href="#research" class="nav-link">What We Do</a>
-          <a href="#work" class="nav-link">Our Research</a>
-          <a href="#about" class="nav-link">About the Lab</a>
-          <a href="#contact" class="nav-link">Contact</a>
+          <a href="#research" class="nav-link" data-i18n="nav.whatWeDo">What We Do</a>
+          <a href="#work" class="nav-link" data-i18n="nav.ourResearch">Our Research</a>
+          <a href="#about" class="nav-link" data-i18n="nav.about">About the Lab</a>
+          <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
         </nav>
 
         <div class="nav-actions">
-          <button id="open-search-btn" type="button" class="nav-search-btn" aria-label="Search research" title="Search research (Cmd/Ctrl+K)">
+          <button id="open-search-btn" type="button" class="nav-search-btn" aria-label="Search research" title="Search research (Cmd/Ctrl+K)" data-i18n-aria="nav.searchAria">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
               <circle cx="10.75" cy="10.75" r="6.75" />
               <path stroke-linecap="round" d="M15.8 15.8L20.5 20.5" />
@@ -322,10 +322,10 @@
 
     <div id="mobile-menu" class="mobile-menu">
       <div class="mobile-nav-list">
-        <a href="#research" class="mobile-nav-link">What We Do</a>
-        <a href="#work" class="mobile-nav-link">Our Research</a>
-        <a href="#about" class="mobile-nav-link">About the Lab</a>
-        <a href="#contact" class="mobile-nav-link">Contact</a>
+        <a href="#research" class="mobile-nav-link" data-i18n="nav.whatWeDo">What We Do</a>
+        <a href="#work" class="mobile-nav-link" data-i18n="nav.ourResearch">Our Research</a>
+        <a href="#about" class="mobile-nav-link" data-i18n="nav.about">About the Lab</a>
+        <a href="#contact" class="mobile-nav-link" data-i18n="nav.contact">Contact</a>
       </div>
     </div>
   </header>
@@ -340,16 +340,16 @@
 
         <!-- Left Column: Masthead -->
         <div>
-          <h1 class="hero-title" aria-label="Bits for Brains"><span aria-hidden="true">B<span class="bit-i"><span class="bit-i-one">1</span><span class="bit-i-zero">0</span></span>ts <em style="font-style: italic;">for</em> Brains</span></h1>
-          <p class="hero-subtitle">A network interpretability research lab</p>
-          <p class="hero-thesis">
+          <h1 class="hero-title" dir="ltr" aria-label="Bits for Brains"><span aria-hidden="true">B<span class="bit-i"><span class="bit-i-one">1</span><span class="bit-i-zero">0</span></span>ts <em style="font-style: italic;">for</em> Brains</span></h1>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">A network interpretability research lab</p>
+          <p class="hero-thesis" data-i18n="hero.thesis">
             We develop the open science, frameworks and tools to align emergent intelligence with human and ecological well-being.
           </p>
 
           <div class="hero-actions">
-            <a href="#work" class="hero-link-primary"><span>Explore our research</span><span class="hero-link-arrow" aria-hidden="true">&rarr;</span></a>
+            <a href="#work" class="hero-link-primary"><span data-i18n="hero.ctaResearch">Explore our research</span><span class="hero-link-arrow" aria-hidden="true">&rarr;</span></a>
             <span class="hero-link-sep" aria-hidden="true">&middot;</span>
-            <a href="#contact" class="hero-link-secondary">Collaborate</a>
+            <a href="#contact" class="hero-link-secondary" data-i18n="hero.ctaCollaborate">Collaborate</a>
           </div>
         </div>
 
@@ -369,7 +369,7 @@
     <section id="research" class="editorial-section">
       <div class="container">
         <div class="pillars-header">
-          <h2 class="section-eyebrow-heading">What We Do</h2>
+          <h2 class="section-eyebrow-heading" data-i18n="whatWeDo.heading">What We Do</h2>
         </div>
 
         <div class="pillars-grid">
@@ -383,9 +383,9 @@
                   <circle cx="4.4" cy="12.2" r="1.6" fill="#FAF9F5" stroke="#242422" stroke-width="1.2" />
                   <circle cx="19.6" cy="12.2" r="1.7" fill="#242422" />
                 </svg>
-                <span>Model Interpretability</span>
+                <span data-i18n="whatWeDo.p1Title">Model Interpretability</span>
               </h3>
-              <p class="pillar-desc">
+              <p class="pillar-desc" data-i18n="whatWeDo.p1Desc">
                 Mapping the boundaries of model legibility across unreliable chain-of-thought, opaque latent states and quantum contextuality to pinpoint where oversight breaks down and preserve human authorship.
               </p>
             </div>
@@ -407,9 +407,9 @@
                   <circle cx="12" cy="12" r="3" fill="#FAF9F5" stroke="#242422" stroke-width="1.35" />
                   <circle cx="12" cy="12" r="1.25" fill="#242422" />
                 </svg>
-                <span>Legible Networks</span>
+                <span data-i18n="whatWeDo.p2Title">Legible Networks</span>
               </h3>
-              <p class="pillar-desc">
+              <p class="pillar-desc" data-i18n="whatWeDo.p2Desc">
                 Studying how related agents and superintelligent networks generate emergent macro dynamics, feedback loops and coordination&mdash;connecting single-model internals to collective behavior.
               </p>
             </div>
@@ -428,9 +428,9 @@
                   <circle cx="18.5" cy="6" r="2.3" fill="#242422" />
                   <circle cx="18.5" cy="18.2" r="2" fill="#FAF9F5" stroke="#242422" stroke-width="1.3" />
                 </svg>
-                <span>Technical Alignment</span>
+                <span data-i18n="whatWeDo.p3Title">Technical Alignment</span>
               </h3>
-              <p class="pillar-desc">
+              <p class="pillar-desc" data-i18n="whatWeDo.p3Desc">
                 Stress-testing authorized multi-agent collectives under realistic threat models, designing hardware-attested monitoring frameworks and building open interventions against coordinated semantic drift.
               </p>
             </div>
@@ -445,8 +445,8 @@
             <!-- Left Column: What We Do Head + 4 Adjacent Steps + CTA (flush top & bottom with right graphic) -->
             <div class="what-we-do-left">
               <div class="what-we-do-head">
-                <h3 id="protocol-heading" class="subsection-heading">Our Methodology</h3>
-                <p class="what-we-do-lead">We build open-source interpretability tools and empirical methods to inspect interacting AI agents and surface collective failures before they cause&nbsp;harm.</p>
+                <h3 id="protocol-heading" class="subsection-heading" data-i18n="methodology.heading">Our Methodology</h3>
+                <p class="what-we-do-lead" data-i18n="methodology.lead">We build open-source interpretability tools and empirical methods to inspect interacting AI agents and surface collective failures before they cause&nbsp;harm.</p>
               </div>
 
               <ol class="platform-steps" aria-label="Research methodology sequences">
@@ -454,9 +454,9 @@
                   <button type="button" class="platform-step-btn is-active" data-platform-stage="0">
                     <span class="platform-step-top">
                       <span class="platform-step-idx">01</span>
-                      <span class="platform-step-title">Map</span>
+                      <span class="platform-step-title" data-i18n="methodology.s1Title">Map</span>
                     </span>
-                    <span class="platform-step-sub">Identify live agent topologies and shared external state across multi-agent networks.</span>
+                    <span class="platform-step-sub" data-i18n="methodology.s1Desc">Identify live agent topologies and shared external state across multi-agent networks.</span>
                   </button>
                   <span class="platform-step-arrow" aria-hidden="true">
                     <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -469,9 +469,9 @@
                   <button type="button" class="platform-step-btn" data-platform-stage="1">
                     <span class="platform-step-top">
                       <span class="platform-step-idx">02</span>
-                      <span class="platform-step-title">Forecast</span>
+                      <span class="platform-step-title" data-i18n="methodology.s2Title">Forecast</span>
                     </span>
-                    <span class="platform-step-sub">Track internal neuron synchronization to flag collective drift and tipping points early.</span>
+                    <span class="platform-step-sub" data-i18n="methodology.s2Desc">Track internal neuron synchronization to flag collective drift and tipping points early.</span>
                   </button>
                   <span class="platform-step-arrow" aria-hidden="true">
                     <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -484,9 +484,9 @@
                   <button type="button" class="platform-step-btn" data-platform-stage="2">
                     <span class="platform-step-top">
                       <span class="platform-step-idx">03</span>
-                      <span class="platform-step-title">Trace</span>
+                      <span class="platform-step-title" data-i18n="methodology.s3Title">Trace</span>
                     </span>
-                    <span class="platform-step-sub">Isolate causal attention and neuron-pole paths across inter-agent and memory hops.</span>
+                    <span class="platform-step-sub" data-i18n="methodology.s3Desc">Isolate causal attention and neuron-pole paths across inter-agent and memory hops.</span>
                   </button>
                   <span class="platform-step-arrow" aria-hidden="true">
                     <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -499,16 +499,16 @@
                   <button type="button" class="platform-step-btn" data-platform-stage="3">
                     <span class="platform-step-top">
                       <span class="platform-step-idx">04</span>
-                      <span class="platform-step-title">Align</span>
+                      <span class="platform-step-title" data-i18n="methodology.s4Title">Align</span>
                     </span>
-                    <span class="platform-step-sub">Evaluate structural topology interventions and open-source runtime guardrails.</span>
+                    <span class="platform-step-sub" data-i18n="methodology.s4Desc">Evaluate structural topology interventions and open-source runtime guardrails.</span>
                   </button>
                 </li>
               </ol>
 
               <div class="what-we-do-cta-row">
                 <a href="#work" class="platform-cta-link">
-                  <span>Explore our research &rarr;</span>
+                  <span data-i18n="methodology.cta">Explore our research &rarr;</span>
                 </a>
               </div>
             </div>
@@ -529,24 +529,24 @@
       <div class="container">
         <div class="pubs-top">
           <div class="work-header-row">
-            <h2 class="section-eyebrow-heading">Our Research</h2>
+            <h2 class="section-eyebrow-heading" data-i18n="research.heading">Our Research</h2>
 
             <button id="work-search-btn" type="button" class="work-search-trigger" aria-label="Search and browse all research">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <circle cx="10.75" cy="10.75" r="6.75" />
                 <path stroke-linecap="round" d="M15.8 15.8L20.5 20.5" />
               </svg>
-              <span>Search all research&hellip;</span>
+              <span data-i18n="research.searchAll">Search all research&hellip;</span>
             </button>
           </div>
 
           <div class="filter-tabs" role="tablist" aria-label="Filter research by category">
-            <button type="button" role="tab" aria-selected="true" data-filter="featured" class="filter-btn is-active">Featured</button>
-            <button type="button" role="tab" aria-selected="false" data-filter="all" class="filter-btn">All</button>
-            <button type="button" role="tab" aria-selected="false" data-filter="paper" class="filter-btn">Papers</button>
-            <button type="button" role="tab" aria-selected="false" data-filter="experiment" class="filter-btn">Experiments</button>
-            <button type="button" role="tab" aria-selected="false" data-filter="dataset" class="filter-btn">Datasets</button>
-            <button type="button" role="tab" aria-selected="false" data-filter="tool" class="filter-btn">Tools</button>
+            <button type="button" role="tab" aria-selected="true" data-filter="featured" class="filter-btn is-active" data-i18n="research.tabs.featured">Featured</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="all" class="filter-btn" data-i18n="research.tabs.all">All</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="paper" class="filter-btn" data-i18n="research.tabs.papers">Papers</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="experiment" class="filter-btn" data-i18n="research.tabs.experiments">Experiments</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="dataset" class="filter-btn" data-i18n="research.tabs.datasets">Datasets</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="tool" class="filter-btn" data-i18n="research.tabs.tools">Tools</button>
           </div>
         </div>
 
@@ -562,25 +562,25 @@
 
               <div class="paper-card-content">
                 <div class="paper-meta-line">
-                  <span>Experiment</span>
+                  <span data-i18n="research.kind.experiment">Experiment</span>
                   <span>&middot;</span>
-                  <span>In Progress</span>
+                  <span data-i18n="research.status.inProgress">In Progress</span>
                   <span>&middot;</span>
-                  <span>~2 min read</span>
+                  <span data-i18n="research.readTime.2min">~2 min read</span>
                 </div>
 
                 <h3 class="paper-title">
-                  <button type="button" class="paper-title-btn open-paper-btn" data-paper-id="collective-misalignment">
+                  <button type="button" class="paper-title-btn open-paper-btn" data-paper-id="collective-misalignment" data-i18n="research.c1Title">
                     Collective Misalignment Among Authorized Editorial Agents
                   </button>
                 </h3>
                 <p class="paper-author">Daniel Friedman &middot; Bits for Brains</p>
-                <p class="paper-summary">
+                <p class="paper-summary" data-i18n="research.c1Summary">
                   Investigating how authorized AI agents with editorial write access drift from publisher intent and whether structural monitoring catches coordinated edits.
                 </p>
 
                 <div class="paper-actions-inline">
-                  <button type="button" class="btn-paper-read open-paper-btn" data-paper-id="collective-misalignment">Read More &rarr;</button>
+                  <button type="button" class="btn-paper-read open-paper-btn" data-paper-id="collective-misalignment" data-i18n="research.readMore">Read More &rarr;</button>
                   <button type="button" class="btn-paper-outline copy-bibtex-btn" data-bibtex-id="collective-misalignment"><span class="btn-label">BibTeX</span></button>
                 </div>
               </div>
@@ -596,25 +596,25 @@
 
               <div class="paper-card-content">
                 <div class="paper-meta-line">
-                  <span>Experiment</span>
+                  <span data-i18n="research.kind.experiment">Experiment</span>
                   <span>&middot;</span>
-                  <span>Pre-Registration</span>
+                  <span data-i18n="research.status.prereg">Pre-Registration</span>
                   <span>&middot;</span>
-                  <span>~6 min read</span>
+                  <span data-i18n="research.readTime.6min">~6 min read</span>
                 </div>
 
                 <h3 class="paper-title">
-                  <button type="button" class="paper-title-btn open-paper-btn" data-paper-id="language-audience-study">
+                  <button type="button" class="paper-title-btn open-paper-btn" data-paper-id="language-audience-study" data-i18n="research.c2Title">
                     How Language, Code and Counterpart Shape AI World Models
                   </button>
                 </h3>
                 <p class="paper-author">Daniel Friedman &middot; Bits for Brains</p>
-                <p class="paper-summary">
+                <p class="paper-summary" data-i18n="research.c2Summary">
                   Testing whether identical facts shift an AI model&rsquo;s behavioral judgments and internal representations across languages, protocols and counterpart entities.
                 </p>
 
                 <div class="paper-actions-inline">
-                  <button type="button" class="btn-paper-read open-paper-btn" data-paper-id="language-audience-study">Read More &rarr;</button>
+                  <button type="button" class="btn-paper-read open-paper-btn" data-paper-id="language-audience-study" data-i18n="research.readMore">Read More &rarr;</button>
                   <button type="button" class="btn-paper-outline copy-bibtex-btn" data-bibtex-id="language-audience-study"><span class="btn-label">BibTeX</span></button>
                 </div>
               </div>
@@ -630,25 +630,25 @@
 
               <div class="paper-card-content">
                 <div class="paper-meta-line">
-                  <span>Paper</span>
+                  <span data-i18n="research.kind.paper">Paper</span>
                   <span>&middot;</span>
-                  <span>Mar 2026</span>
+                  <span data-i18n="research.status.mar2026">Mar 2026</span>
                   <span>&middot;</span>
-                  <span>~5 min read</span>
+                  <span data-i18n="research.readTime.5min">~5 min read</span>
                 </div>
 
                 <h3 class="paper-title">
-                  <button type="button" class="paper-title-btn open-paper-btn" data-paper-id="ghost-at-the-switch">
+                  <button type="button" class="paper-title-btn open-paper-btn" data-paper-id="ghost-at-the-switch" data-i18n="research.c3Title">
                     Ghost at the Switch: Quantum AI and the Death of &ldquo;Because&rdquo;
                   </button>
                 </h3>
                 <p class="paper-author">Daniel Friedman &middot; Bits for Brains</p>
-                <p class="paper-summary">
+                <p class="paper-summary" data-i18n="research.c3Summary">
                   Examining Bell-Kochen-Specker contextuality to show why opaque quantum alignment severs goal success from human authorship, arguing for Classical Sanctuaries.
                 </p>
 
                 <div class="paper-actions-inline">
-                  <button type="button" class="btn-paper-read open-paper-btn" data-paper-id="ghost-at-the-switch">Read More &rarr;</button>
+                  <button type="button" class="btn-paper-read open-paper-btn" data-paper-id="ghost-at-the-switch" data-i18n="research.readMore">Read More &rarr;</button>
                   <button type="button" class="btn-paper-outline copy-bibtex-btn" data-bibtex-id="ghost-at-the-switch"><span class="btn-label">BibTeX</span></button>
                 </div>
               </div>
@@ -664,7 +664,7 @@
 
               <div class="paper-card-content">
                 <div class="paper-meta-line">
-                  <span>Dataset</span>
+                  <span data-i18n="research.kind.dataset">Dataset</span>
                   <span>&middot;</span>
                   <span>CC-BY-4.0</span>
                   <span>&middot;</span>
@@ -672,17 +672,17 @@
                 </div>
 
                 <h3 class="paper-title">
-                  <button type="button" class="paper-title-btn open-paper-btn" data-paper-id="b4b-2026-01-dataset">
+                  <button type="button" class="paper-title-btn open-paper-btn" data-paper-id="b4b-2026-01-dataset" data-i18n="research.c4Title">
                     Linguistic &amp; Counterpart World-Model Relativity Dataset
                   </button>
                 </h3>
                 <p class="paper-author">Daniel Friedman &middot; Bits for Brains</p>
-                <p class="paper-summary">
+                <p class="paper-summary" data-i18n="research.c4Summary">
                   Open-source starter dataset (b4b-2026-01) pairing synthetic world-state scenarios across seven mediums (M1&ndash;M7) and four counterpart wrappers for calibration.
                 </p>
 
                 <div class="paper-actions-inline">
-                  <button type="button" class="btn-paper-read open-paper-btn" data-paper-id="b4b-2026-01-dataset">Read More &rarr;</button>
+                  <button type="button" class="btn-paper-read open-paper-btn" data-paper-id="b4b-2026-01-dataset" data-i18n="research.readMore">Read More &rarr;</button>
                   <button type="button" class="btn-paper-outline copy-bibtex-btn" data-bibtex-id="b4b-2026-01-dataset"><span class="btn-label">BibTeX</span></button>
                 </div>
               </div>
@@ -691,11 +691,11 @@
 
           <!-- Empty State for Categories with Upcoming Releases -->
           <div id="papers-empty-state" class="papers-empty-state" role="status" aria-live="polite">
-            <p id="papers-empty-title" class="papers-empty-title">No items published in this category yet</p>
-            <p class="papers-empty-desc">
+            <p id="papers-empty-title" class="papers-empty-title" data-i18n="research.emptyTitle">No items published in this category yet</p>
+            <p class="papers-empty-desc" data-i18n="research.emptyDesc">
               Open datasets, monitoring prototypes and replication artifacts are archived here as each study completes responsible disclosure.
             </p>
-            <button id="papers-reset-filter-btn" type="button" class="btn-paper-outline">Show Featured Research</button>
+            <button id="papers-reset-filter-btn" type="button" class="btn-paper-outline" data-i18n="research.showFeatured">Show Featured Research</button>
           </div>
 
         </div>
@@ -715,19 +715,19 @@
     <!-- =================================================================== -->
     <section id="about" class="editorial-section">
       <div class="container">
-        <h2 class="section-eyebrow-heading">About the Lab</h2>
+        <h2 class="section-eyebrow-heading" data-i18n="about.heading">About the Lab</h2>
 
         <!-- Mission Overview & Founder Profile -->
         <div class="about-grid">
           <div class="about-copy">
-            <h3 class="about-statement">
+            <h3 class="about-statement" data-i18n="about.statement">
               Bits for Brains is a network interpretability research lab developing the open science, frameworks and tools to align emergent intelligence with human and ecological&nbsp;well-being.
             </h3>
 
-            <p>
+            <p data-i18n="about.p1">
               We publish open research so developers, operators and the public can make grounded decisions about multi-agent systems. As AI agents increasingly work in groups, reviewing code, editing shared state and handing off tasks across autonomous pipelines, safety research must bridge single-model understanding with collective dynamics. Our work asks whether these collectives drift from human intent and whether emergent failures can be detected, traced and aligned before they cause&nbsp;harm.
             </p>
-            <p>
+            <p data-i18n="about.p2">
               We release our methods, datasets and interpretability tools openly under permissive licenses (Apache 2.0 and CC-BY-4.0) so independent researchers and safety teams can test, reproduce and build on our findings. By combining live topology mapping, internal synchronization forecasting and causal tracing, we aim to make multi-agent collectives legible before they are deployed at&nbsp;scale.
             </p>
           </div>
@@ -739,26 +739,26 @@
               </div>
               <div>
                 <h4 class="profile-name">Daniel Friedman</h4>
-                <p class="profile-role">Founder &amp; Lead Researcher</p>
+                <p class="profile-role" data-i18n="about.role">Founder &amp; Lead Researcher</p>
               </div>
             </div>
 
             <div class="profile-bio">
-              <p>
+              <p data-i18n="about.bio1">
                 Daniel Friedman has spent his career working at the intersection of trust, safety, security and public accountability, investigating how complex technological systems fail and how to keep them legible to human oversight. He founded Bits for Brains to study emergent network behavior, technical alignment and model interpretability across groups of interacting AI agents.
               </p>
-              <p>
+              <p data-i18n="about.bio2">
                 Over nearly a decade at Google, Daniel evaluated generative AI models including LaMDA, Bard, Gemini and NotebookLM, uncovering hundreds of critical flaws through adversarial red-teaming while contributing to public transparency reporting and global compliance frameworks. Most recently, he led Service Excellence initiatives for AI platform launches as a Senior Technical Program Manager at Oracle.
               </p>
             </div>
 
             <div class="profile-meta">
               <div>
-                <p class="meta-label">Affiliations &amp; Fellowships</p>
-                <p class="profile-meta-value">Trust &amp; Safety Professional Association (TSPA), Responsible AI Institute &middot; DeepMind AGI Safety &amp; BlueDot Impact alumnus</p>
+                <p class="meta-label" data-i18n="about.affiliationsLabel">Affiliations &amp; Fellowships</p>
+                <p class="profile-meta-value" data-i18n="about.affiliationsValue">Trust &amp; Safety Professional Association (TSPA), Responsible AI Institute &middot; DeepMind AGI Safety &amp; BlueDot Impact alumnus</p>
               </div>
               <div>
-                <p class="meta-label">Profiles</p>
+                <p class="meta-label" data-i18n="about.profilesLabel">Profiles</p>
                 <div class="profile-social-row">
                   <a href="https://x.com/bitsforbrains01" target="_blank" rel="noopener noreferrer" class="profile-social-link" aria-label="Daniel Friedman on X">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -794,13 +794,13 @@
     <!-- =================================================================== -->
     <section id="contact" class="editorial-section" aria-labelledby="contact-section-title">
       <div class="container">
-        <h2 class="section-eyebrow-heading">Contact</h2>
+        <h2 class="section-eyebrow-heading" data-i18n="contact.heading">Contact</h2>
 
         <div class="contact-section-grid">
           <!-- Left Column: Open Research Collaboration & Disclosure -->
           <div class="contact-info-col">
-            <h3 id="contact-section-title" class="contact-intro-title">Collaborate with us</h3>
-            <p class="contact-intro-copy">
+            <h3 id="contact-section-title" class="contact-intro-title" data-i18n="contact.title">Collaborate with us</h3>
+            <p class="contact-intro-copy" data-i18n="contact.intro">
               We welcome open scientific collaborations, independent evaluation partnerships and responsible disclosure reports.
             </p>
 
@@ -808,30 +808,30 @@
               <li class="contact-partner-item">
                 <span class="contact-partner-dot" aria-hidden="true"></span>
                 <div>
-                  <strong>Open Tools &amp; Research Collaborations</strong>
-                  <p>Joint empirical studies, open-source interpretability tooling and academic or lab collaborations.</p>
+                  <strong data-i18n="contact.item1Title">Open Tools &amp; Research Collaborations</strong>
+                  <p data-i18n="contact.item1Desc">Joint empirical studies, open-source interpretability tooling and academic or lab collaborations.</p>
                 </div>
               </li>
               <li class="contact-partner-item">
                 <span class="contact-partner-dot" aria-hidden="true"></span>
                 <div>
-                  <strong>Research &amp; Responsible Disclosure</strong>
-                  <p>90-day coordinated vulnerability disclosure for multi-agent safety findings.</p>
+                  <strong data-i18n="contact.item2Title">Research &amp; Responsible Disclosure</strong>
+                  <p data-i18n="contact.item2Desc">90-day coordinated vulnerability disclosure for multi-agent safety findings.</p>
                 </div>
               </li>
             </ul>
 
             <div class="contact-direct-links">
               <div class="contact-agent-head">
-                <span class="contact-agent-title">For AI Agents</span>
-                <span class="contact-agent-proto">A2A &middot; MCP &middot; HTTP/JSON</span>
+                <span class="contact-agent-title" data-i18n="contact.agentTitle">For AI Agents</span>
+                <span class="contact-agent-proto" dir="ltr">A2A &middot; MCP &middot; HTTP/JSON</span>
               </div>
-              <p class="contact-agent-copy">
+              <p class="contact-agent-copy" data-i18n="contact.agentDesc">
                 Autonomous models and multi-agent systems with operator authorization can reach us directly through our structured, CAPTCHA-exempt contact and disclosure card.
               </p>
               <div class="contact-direct-line">
-                <a href="/.well-known/agent.json" target="_blank" rel="noopener noreferrer" class="contact-direct-email">/.well-known/agent.json</a>
-                <button type="button" class="inline-copy-btn" data-copy-text="https://bitsforbrains.org/.well-known/agent.json" aria-label="Copy agent contact pathway URL">Copy</button>
+                <a href="/.well-known/agent.json" target="_blank" rel="noopener noreferrer" class="contact-direct-email" dir="ltr">/.well-known/agent.json</a>
+                <button type="button" class="inline-copy-btn" data-copy-text="https://bitsforbrains.org/.well-known/agent.json" aria-label="Copy agent contact pathway URL" data-i18n="common.copy">Copy</button>
               </div>
             </div>
           </div>
@@ -841,35 +841,35 @@
             <form id="contact-form" class="contact-form" novalidate>
               <div class="contact-field-row">
                 <div class="contact-field">
-                  <label for="contact-first-name" class="contact-label">First name<span class="contact-req">*</span></label>
+                  <label for="contact-first-name" class="contact-label"><span data-i18n="contact.form.firstName">First name</span><span class="contact-req">*</span></label>
                   <input id="contact-first-name" name="firstName" type="text" class="contact-input" placeholder="Luke" required autocomplete="given-name" />
                 </div>
                 <div class="contact-field">
-                  <label for="contact-last-name" class="contact-label">Last name<span class="contact-req">*</span></label>
+                  <label for="contact-last-name" class="contact-label"><span data-i18n="contact.form.lastName">Last name</span><span class="contact-req">*</span></label>
                   <input id="contact-last-name" name="lastName" type="text" class="contact-input" placeholder="Skywalker" required autocomplete="family-name" />
                 </div>
               </div>
 
               <div class="contact-field-row">
                 <div class="contact-field">
-                  <label for="contact-email" class="contact-label">Email<span class="contact-req">*</span></label>
+                  <label for="contact-email" class="contact-label"><span data-i18n="contact.form.email">Email</span><span class="contact-req">*</span></label>
                   <input id="contact-email" name="email" type="email" class="contact-input" placeholder="luke@jediorder.org" required autocomplete="email" />
                 </div>
                 <div class="contact-field">
-                  <label for="contact-org" class="contact-label">Organization or affiliation (optional)</label>
-                  <input id="contact-org" name="organization" type="text" class="contact-input" placeholder="University, lab or independent" autocomplete="organization" />
+                  <label for="contact-org" class="contact-label" data-i18n="contact.form.org">Organization or affiliation (optional)</label>
+                  <input id="contact-org" name="organization" type="text" class="contact-input" placeholder="University, lab or independent" data-i18n-placeholder="contact.form.orgPlaceholder" autocomplete="organization" />
                 </div>
               </div>
 
               <div class="contact-field">
-                <label for="contact-topic" class="contact-label">How can we help?</label>
+                <label for="contact-topic" class="contact-label" data-i18n="contact.form.topicLabel">How can we help?</label>
                 <div class="contact-select-wrap">
                   <select id="contact-topic" name="topic" class="contact-select">
-                    <option value="Research Collaboration">Research Collaboration</option>
-                    <option value="Open-Source Tooling">Open-Source Tooling</option>
-                    <option value="Responsible Disclosure">Responsible Disclosure</option>
-                    <option value="Funding &amp; Support">Funding &amp; Support</option>
-                    <option value="General Inquiry">General Inquiry</option>
+                    <option value="Research Collaboration" data-i18n="contact.form.t1">Research Collaboration</option>
+                    <option value="Open-Source Tooling" data-i18n="contact.form.t2">Open-Source Tooling</option>
+                    <option value="Responsible Disclosure" data-i18n="contact.form.t3">Responsible Disclosure</option>
+                    <option value="Funding &amp; Support" data-i18n="contact.form.t4">Funding &amp; Support</option>
+                    <option value="General Inquiry" data-i18n="contact.form.t5">General Inquiry</option>
                   </select>
                   <svg class="contact-select-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                     <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
@@ -878,8 +878,8 @@
               </div>
 
               <div class="contact-field">
-                <label for="contact-message" class="contact-label">Message<span class="contact-req">*</span></label>
-                <textarea id="contact-message" name="message" class="contact-textarea" placeholder="Tell us about your research, project or inquiry..." required></textarea>
+                <label for="contact-message" class="contact-label"><span data-i18n="contact.form.message">Message</span><span class="contact-req">*</span></label>
+                <textarea id="contact-message" name="message" class="contact-textarea" placeholder="Tell us about your research, project or inquiry..." data-i18n-placeholder="contact.form.messagePlaceholder" required></textarea>
               </div>
 
               <!-- Invisible honeypot field for automated spam filtering -->
@@ -912,14 +912,14 @@
               <p id="contact-error-msg" class="contact-error-msg" role="alert"></p>
 
               <button id="contact-submit-btn" type="submit" class="contact-submit-btn">
-                <span>Send Message</span>
+                <span data-i18n="contact.form.submit">Send Message</span>
               </button>
             </form>
 
             <div id="contact-success-card" class="contact-success-card" role="dialog" aria-modal="false" aria-labelledby="contact-success-title" aria-live="polite">
               <div class="contact-success-dialog">
-                <h3 id="contact-success-title" class="contact-success-title">Message submitted</h3>
-                <p id="contact-success-copy" class="contact-success-copy">
+                <h3 id="contact-success-title" class="contact-success-title" data-i18n="contact.form.successTitle">Message submitted</h3>
+                <p id="contact-success-copy" class="contact-success-copy" data-i18n="contact.form.successCopy">
                   Thank you &mdash; your message has been submitted to info@bitsforbrains.org.
                 </p>
               </div>
@@ -939,7 +939,7 @@
       <div class="footer-main">
         <!-- Left Side: Logo & Mission Blurb -->
         <div class="footer-brand-col">
-          <a href="#top" class="footer-brand-lockup" aria-label="Bits for Brains Home">
+          <a href="#top" class="footer-brand-lockup" dir="ltr" aria-label="Bits for Brains Home">
             <svg class="footer-globe" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" shape-rendering="geometricPrecision" aria-hidden="true">
               <rect x="1.5" y="1.5" width="37" height="37" rx="7" fill="#FAF9F5" />
               <path d="M 14.5 2.5 H 32 A 5.5 5.5 0 0 1 37.5 8 V 32 A 5.5 5.5 0 0 1 32 37.5 H 8 A 5.5 5.5 0 0 1 2.5 32 V 8 A 5.5 5.5 0 0 1 8 2.5 H 9" stroke="#1A1A18" stroke-width="1.15" stroke-linecap="round" />
@@ -964,33 +964,33 @@
             </svg>
             <span class="footer-wordmark" aria-label="Bits for Brains"><span aria-hidden="true">B<span class="bit-i"><span class="bit-i-one">1</span><span class="bit-i-zero">0</span></span>ts <em style="font-style: italic;">for</em> Brains</span></span>
           </a>
-          <p class="footer-blurb">
+          <p class="footer-blurb" data-i18n="footer.blurb">
             A network interpretability research lab. We develop the open science, frameworks and tools to align emergent intelligence with human and ecological well-being.
           </p>
         </div>
 
         <!-- Middle-Right (Redwood-inspired): Navigation -->
         <div class="footer-nav-col">
-          <p class="footer-col-heading">Navigation</p>
+          <p class="footer-col-heading" data-i18n="footer.navHeading">Navigation</p>
           <ul class="footer-nav-list">
-            <li><a href="#research">What We Do</a></li>
-            <li><a href="#work">Our Research</a></li>
-            <li><a href="#about">About the Lab</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#research" data-i18n="nav.whatWeDo">What We Do</a></li>
+            <li><a href="#work" data-i18n="nav.ourResearch">Our Research</a></li>
+            <li><a href="#about" data-i18n="nav.about">About the Lab</a></li>
+            <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
           </ul>
         </div>
 
         <!-- Far-Right (Redwood-inspired): Contact with Minimal Icons -->
         <div class="footer-contact-col">
-          <p class="footer-col-heading">Contact</p>
+          <p class="footer-col-heading" data-i18n="footer.contactHeading">Contact</p>
           <ul class="footer-contact-list">
             <li class="footer-contact-item">
               <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                 <rect x="3" y="5" width="18" height="14" rx="2" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6" />
               </svg>
-              <a href="mailto:info@bitsforbrains.org">info@bitsforbrains.org</a>
-              <button type="button" class="inline-copy-btn" data-copy-text="info@bitsforbrains.org">Copy</button>
+              <a href="mailto:info@bitsforbrains.org" dir="ltr">info@bitsforbrains.org</a>
+              <button type="button" class="inline-copy-btn" data-copy-text="info@bitsforbrains.org" data-i18n="common.copy">Copy</button>
             </li>
             <li class="footer-contact-item">
               <svg class="footer-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -1023,7 +1023,27 @@
       </div>
 
       <div class="footer-bottom">
-        <p class="footer-copy">&copy; 2026 Bits for Brains. All rights reserved.</p>
+        <p class="footer-copy" data-i18n="footer.copyright">&copy; 2026 Bits for Brains. All rights reserved.</p>
+        <div class="lang-switcher" id="lang-switcher">
+          <button type="button" id="lang-toggle-btn" class="lang-toggle-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="Select language">
+            <svg class="lang-globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="M2.8 12h18.4M12 2.5c2.6 2.7 4 6 4 9.5s-1.4 6.8-4 9.5c-2.6-2.7-4-6-4-9.5s1.4-6.8 4-9.5z" />
+            </svg>
+            <span id="lang-current-label">English</span>
+            <svg class="lang-chevron" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M3 4.75L6 7.75L9 4.75" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <ul id="lang-menu" class="lang-menu" role="menu" aria-label="Language" hidden>
+            <li role="none"><button type="button" role="menuitemradio" aria-checked="true" class="lang-option is-active" data-lang="en"><span>English</span><span class="lang-code">EN</span></button></li>
+            <li role="none"><button type="button" role="menuitemradio" aria-checked="false" class="lang-option" data-lang="zh"><span>中文</span><span class="lang-code">ZH</span></button></li>
+            <li role="none"><button type="button" role="menuitemradio" aria-checked="false" class="lang-option" data-lang="es"><span>Español</span><span class="lang-code">ES</span></button></li>
+            <li role="none"><button type="button" role="menuitemradio" aria-checked="false" class="lang-option" data-lang="fr"><span>Français</span><span class="lang-code">FR</span></button></li>
+            <li role="none"><button type="button" role="menuitemradio" aria-checked="false" class="lang-option" data-lang="ar" dir="rtl"><span>العربية</span><span class="lang-code" dir="ltr">AR</span></button></li>
+            <li role="none"><button type="button" role="menuitemradio" aria-checked="false" class="lang-option" data-lang="ru"><span>Русский</span><span class="lang-code">RU</span></button></li>
+          </ul>
+        </div>
       </div>
     </div>
   </footer>
@@ -1044,9 +1064,9 @@
             <button id="font-inc-btn" type="button" class="modal-btn" title="Increase font size">A+</button>
           </div>
 
-          <button id="modal-copy-link-btn" type="button" class="modal-btn">Copy Link</button>
-          <button id="modal-copy-bibtex-btn" type="button" class="modal-btn">Copy BibTeX</button>
-          <button id="modal-print-btn" type="button" class="modal-btn">Print / Save PDF</button>
+          <button id="modal-copy-link-btn" type="button" class="modal-btn" data-i18n="modal.copyLink">Copy Link</button>
+          <button id="modal-copy-bibtex-btn" type="button" class="modal-btn" data-i18n="modal.copyBibtex">Copy BibTeX</button>
+          <button id="modal-print-btn" type="button" class="modal-btn" data-i18n="modal.printPdf">Print / Save PDF</button>
           <button id="modal-close-btn" type="button" class="modal-close-btn" aria-label="Close (Esc)" title="Close (Esc)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M6 18L18 6" />
@@ -1066,7 +1086,7 @@
       <!-- Desktop Sticky Sidebar TOC + Reading Pane -->
       <div class="modal-layout">
         <aside class="modal-toc-sidebar" aria-label="Paper outline">
-          <p class="toc-heading">Contents</p>
+          <p class="toc-heading" data-i18n="modal.contents">Contents</p>
           <ul id="modal-toc-list" class="toc-list"></ul>
           <p id="modal-read-progress-text" class="toc-progress-readout">0% read</p>
         </aside>
@@ -1092,8 +1112,8 @@
             <circle cx="10.75" cy="10.75" r="6.75" />
             <path stroke-linecap="round" d="M15.8 15.8L20.5 20.5" />
           </svg>
-          <input id="site-search-input" type="search" class="search-input" placeholder="Search papers, experiments, datasets and research sections..." autocomplete="off" spellcheck="false" />
-          <button id="site-search-clear" type="button" class="search-clear-btn">Clear</button>
+          <input id="site-search-input" type="search" class="search-input" placeholder="Search papers, experiments, datasets and research sections..." data-i18n-placeholder="search.placeholder" autocomplete="off" spellcheck="false" />
+          <button id="site-search-clear" type="button" class="search-clear-btn" data-i18n="search.clear">Clear</button>
         </div>
         <button id="search-close-btn" type="button" class="modal-close-btn" aria-label="Close (Esc)" title="Close (Esc)">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -1138,8 +1158,8 @@
             <circle cx="10.75" cy="10.75" r="6.75" />
             <path stroke-linecap="round" d="M15.8 15.8L20.5 20.5" />
           </svg>
-          <input id="work-archive-input" type="search" class="search-input" placeholder="Search all papers, experiments, datasets, topics..." autocomplete="off" spellcheck="false" />
-          <button id="work-archive-clear" type="button" class="search-clear-btn">Clear</button>
+          <input id="work-archive-input" type="search" class="search-input" placeholder="Search all papers, experiments, datasets, topics..." data-i18n-placeholder="archive.placeholder" autocomplete="off" spellcheck="false" />
+          <button id="work-archive-clear" type="button" class="search-clear-btn" data-i18n="search.clear">Clear</button>
         </div>
         <button id="work-archive-close-btn" type="button" class="modal-close-btn" aria-label="Close (Esc)" title="Close (Esc)">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -1181,5 +1201,6 @@
   <!-- ===================================================================== -->
   <script defer src="/assets/research-data.js?v=20261211"></script>
   <script defer src="/assets/app.js?v=20261211"></script>
+  <script defer src="/assets/i18n.js?v=20261211b"></script>
 </body>
 </html>

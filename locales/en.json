@@ -1,0 +1,147 @@
+{
+  "_meta": {
+    "lang": "en",
+    "name": "English",
+    "dir": "ltr"
+  },
+  "a11y": {
+    "skip": "Skip to main content"
+  },
+  "common": {
+    "copy": "Copy"
+  },
+  "nav": {
+    "whatWeDo": "What We Do",
+    "ourResearch": "Our Research",
+    "about": "About the Lab",
+    "contact": "Contact",
+    "searchAria": "Search research"
+  },
+  "hero": {
+    "subtitle": "A network interpretability research lab",
+    "thesis": "We develop the open science, frameworks and tools to align emergent intelligence with human and ecological well-being.",
+    "ctaResearch": "Explore our research",
+    "ctaCollaborate": "Collaborate"
+  },
+  "whatWeDo": {
+    "heading": "What We Do",
+    "p1Title": "Model Interpretability",
+    "p1Desc": "Mapping the boundaries of model legibility across unreliable chain-of-thought, opaque latent states and quantum contextuality to pinpoint where oversight breaks down and preserve human authorship.",
+    "p2Title": "Legible Networks",
+    "p2Desc": "Studying how related agents and superintelligent networks generate emergent macro dynamics, feedback loops and coordination—connecting single-model internals to collective behavior.",
+    "p3Title": "Technical Alignment",
+    "p3Desc": "Stress-testing authorized multi-agent collectives under realistic threat models, designing hardware-attested monitoring frameworks and building open interventions against coordinated semantic drift."
+  },
+  "methodology": {
+    "heading": "Our Methodology",
+    "lead": "We build open-source interpretability tools and empirical methods to inspect interacting AI agents and surface collective failures before they cause harm.",
+    "s1Title": "Map",
+    "s1Desc": "Identify live agent topologies and shared external state across multi-agent networks.",
+    "s2Title": "Forecast",
+    "s2Desc": "Track internal neuron synchronization to flag collective drift and tipping points early.",
+    "s3Title": "Trace",
+    "s3Desc": "Isolate causal attention and neuron-pole paths across inter-agent and memory hops.",
+    "s4Title": "Align",
+    "s4Desc": "Evaluate structural topology interventions and open-source runtime guardrails.",
+    "cta": "Explore our research →"
+  },
+  "research": {
+    "heading": "Our Research",
+    "searchAll": "Search all research…",
+    "tabs": {
+      "featured": "Featured",
+      "all": "All",
+      "papers": "Papers",
+      "experiments": "Experiments",
+      "datasets": "Datasets",
+      "tools": "Tools"
+    },
+    "kind": {
+      "experiment": "Experiment",
+      "paper": "Paper",
+      "dataset": "Dataset"
+    },
+    "status": {
+      "inProgress": "In Progress",
+      "prereg": "Pre-Registration",
+      "mar2026": "Mar 2026"
+    },
+    "readTime": {
+      "2min": "~2 min read",
+      "5min": "~5 min read",
+      "6min": "~6 min read"
+    },
+    "c1Title": "Collective Misalignment Among Authorized Editorial Agents",
+    "c1Summary": "Investigating how authorized AI agents with editorial write access drift from publisher intent and whether structural monitoring catches coordinated edits.",
+    "c2Title": "How Language, Code and Counterpart Shape AI World Models",
+    "c2Summary": "Testing whether identical facts shift an AI model’s behavioral judgments and internal representations across languages, protocols and counterpart entities.",
+    "c3Title": "Ghost at the Switch: Quantum AI and the Death of “Because”",
+    "c3Summary": "Examining Bell-Kochen-Specker contextuality to show why opaque quantum alignment severs goal success from human authorship, arguing for Classical Sanctuaries.",
+    "c4Title": "Linguistic & Counterpart World-Model Relativity Dataset",
+    "c4Summary": "Open-source starter dataset (b4b-2026-01) pairing synthetic world-state scenarios across seven mediums (M1–M7) and four counterpart wrappers for calibration.",
+    "readMore": "Read More →",
+    "emptyTitle": "No items published in this category yet",
+    "emptyDesc": "Open datasets, monitoring prototypes and replication artifacts are archived here as each study completes responsible disclosure.",
+    "showFeatured": "Show Featured Research"
+  },
+  "about": {
+    "heading": "About the Lab",
+    "statement": "Bits for Brains is a network interpretability research lab developing the open science, frameworks and tools to align emergent intelligence with human and ecological well-being.",
+    "p1": "We publish open research so developers, operators and the public can make grounded decisions about multi-agent systems. As AI agents increasingly work in groups, reviewing code, editing shared state and handing off tasks across autonomous pipelines, safety research must bridge single-model understanding with collective dynamics. Our work asks whether these collectives drift from human intent and whether emergent failures can be detected, traced and aligned before they cause harm.",
+    "p2": "We release our methods, datasets and interpretability tools openly under permissive licenses (Apache 2.0 and CC-BY-4.0) so independent researchers and safety teams can test, reproduce and build on our findings. By combining live topology mapping, internal synchronization forecasting and causal tracing, we aim to make multi-agent collectives legible before they are deployed at scale.",
+    "role": "Founder & Lead Researcher",
+    "bio1": "Daniel Friedman has spent his career working at the intersection of trust, safety, security and public accountability, investigating how complex technological systems fail and how to keep them legible to human oversight. He founded Bits for Brains to study emergent network behavior, technical alignment and model interpretability across groups of interacting AI agents.",
+    "bio2": "Over nearly a decade at Google, Daniel evaluated generative AI models including LaMDA, Bard, Gemini and NotebookLM, uncovering hundreds of critical flaws through adversarial red-teaming while contributing to public transparency reporting and global compliance frameworks. Most recently, he led Service Excellence initiatives for AI platform launches as a Senior Technical Program Manager at Oracle.",
+    "affiliationsLabel": "Affiliations & Fellowships",
+    "affiliationsValue": "Trust & Safety Professional Association (TSPA), Responsible AI Institute · DeepMind AGI Safety & BlueDot Impact alumnus",
+    "profilesLabel": "Profiles"
+  },
+  "contact": {
+    "heading": "Contact",
+    "title": "Collaborate with us",
+    "intro": "We welcome open scientific collaborations, independent evaluation partnerships and responsible disclosure reports.",
+    "item1Title": "Open Tools & Research Collaborations",
+    "item1Desc": "Joint empirical studies, open-source interpretability tooling and academic or lab collaborations.",
+    "item2Title": "Research & Responsible Disclosure",
+    "item2Desc": "90-day coordinated vulnerability disclosure for multi-agent safety findings.",
+    "agentTitle": "For AI Agents",
+    "agentDesc": "Autonomous models and multi-agent systems with operator authorization can reach us directly through our structured, CAPTCHA-exempt contact and disclosure card.",
+    "form": {
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email",
+      "org": "Organization or affiliation (optional)",
+      "orgPlaceholder": "University, lab or independent",
+      "topicLabel": "How can we help?",
+      "t1": "Research Collaboration",
+      "t2": "Open-Source Tooling",
+      "t3": "Responsible Disclosure",
+      "t4": "Funding & Support",
+      "t5": "General Inquiry",
+      "message": "Message",
+      "messagePlaceholder": "Tell us about your research, project or inquiry...",
+      "submit": "Send Message",
+      "successTitle": "Message submitted",
+      "successCopy": "Thank you — your message has been submitted to info@bitsforbrains.org."
+    }
+  },
+  "footer": {
+    "blurb": "A network interpretability research lab. We develop the open science, frameworks and tools to align emergent intelligence with human and ecological well-being.",
+    "navHeading": "Navigation",
+    "contactHeading": "Contact",
+    "copyright": "© 2026 Bits for Brains. All rights reserved."
+  },
+  "modal": {
+    "copyLink": "Copy Link",
+    "copyBibtex": "Copy BibTeX",
+    "printPdf": "Print / Save PDF",
+    "contents": "Contents"
+  },
+  "search": {
+    "placeholder": "Search papers, experiments, datasets and research sections...",
+    "clear": "Clear"
+  },
+  "archive": {
+    "placeholder": "Search all papers, experiments, datasets, topics..."
+  }
+}
