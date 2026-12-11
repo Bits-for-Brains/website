@@ -1957,6 +1957,34 @@ a:focus-visible {
   opacity: 0.65;
 }
 
+@media (max-width: 639px) {
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.8rem;
+  }
+
+  .lang-switcher {
+    justify-content: center;
+  }
+
+  .lang-toggle-btn,
+  html[dir="rtl"] .lang-toggle-btn {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .lang-menu,
+  html[dir="rtl"] .lang-menu {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    min-width: 176px;
+  }
+}
+
 /* Crisp Monospace Layout & Overflow Protection for Binary ("01") Mode */
 html[lang="bin"] .nav-link,
 html[lang="bin"] .mobile-nav-link,
